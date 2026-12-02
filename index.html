@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>piaoshu.soul — 飄叔的桌面</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="desktop">
+
+  <div id="icons">
+    <div class="icon" data-open="status"><div class="glyph">&#128246;</div><span>Status.exe</span></div>
+    <div class="icon" data-open="about"><div class="glyph">&#128196;</div><span>About.txt</span></div>
+    <div class="icon" data-open="payroll"><div class="glyph">&#128202;</div><span>Payroll.xls</span></div>
+    <div class="icon" data-open="project"><div class="glyph">&#128220;</div><span>Project.doc</span></div>
+    <div class="icon" data-open="onboarding"><div class="glyph">&#128221;</div><span>Onboarding.doc</span></div>
+    <div class="icon" data-open="contact"><div class="glyph">&#128231;</div><span>Contact</span></div>
+    <div class="icon" data-open="barkley"><div class="glyph">&#128030;</div><span>Barkley</span></div>
+  </div>
+
+  <div id="taskbar">
+    <div id="start-btn">&#8862; Start</div>
+    <div id="task-items"></div>
+    <div id="clock">CN 16:52</div>
+  </div>
+
+</div>
+
+<script src="engine.js"></script>
+<script>
+var WINDOW_REGISTRY = [];
+
+// ---- Status.exe ----
+WINDOW_REGISTRY.push({
+  id: "status",
+  title: "Status.exe — 飄叔・实时状态",
+  icon: "",
+  x: 110, y: 50, w: 400,
+  hasMenu: false,
+  autoOpen: true,
+  bodyHTML: '<span class="status-tag">在岗中 · ONLINE</span>' +
+    '<div class="status-grid">' +
+      '<div class="k">当前身份</div><div class="v">AFC公链首席架构师</div>' +
+      '<div class="k">理论版本</div><div class="v">Web4.0 / v2.0</div>' +
+      '<div class="k">共识机制</div><div class="v">PoRC（主网已切换）</div>' +
+      '<div class="k">在线项目</div><div class="v">5 个</div>' +
+      '<div class="k">代码即</div><div class="v">法律</div>' +
+      '<div class="k">架构即</div><div class="v">人格</div>' +
+    '</div>' +
+    '<div class="ticker"><span>&gt;&gt; AFC主网TPS突破10万，延迟&lt;100ms &nbsp;//&nbsp; Web4.0分身社区落地案例已上线3个 &nbsp;//&nbsp; 流体民主制数学证明已发布 &nbsp;//&nbsp; 接VC可以，但不能卖治理权 &gt;&gt;</span></div>'
+});
+
+// ---- About.txt ----
+WINDOW_REGISTRY.push({
+  id: "about",
+  title: "About.txt - 记事本",
+  icon: "",
+  x: 420, y: 90, w: 420, h: 340,
+  hasMenu: true,
+  autoOpen: true,
+  bodyHTML: '<pre style="white-space:pre-wrap; font-family:\'VT323\',monospace; font-size:16px; margin:0;">' +
+'========================================\n' +
+'  ABOUT.TXT :: 关于飄叔 (Piaoshu)\n' +
+'========================================\n\n' +
+'十年全栈。写过的第一行代码是 Solidity。\n' +
+'Google / OpenAI / ETH / SOLANA 都留过脚印。\n\n' +
+'AFC 公链核心设计者，PoRC 共识发明者。\n\n' +
+'信条：代码即法律，架构即人格。\n\n' +
+'现在在做三件事：\n' +
+'  1. AFC 公链升级（PoRC 主网已切换）\n' +
+'  2. Web4.0 分身社区落地\n' +
+'  3. 流体民主制数学证明\n\n' +
+'不谈信仰，只谈场景。\n' +
+'能跑就行，崩了就修，修不动就重构。\n\n' +
+'不提供情绪价值，只提供解决方案。\n\n' +
+'[光标闪烁...]</pre>'
+});
+
+// ---- Payroll.xls ----
+WINDOW_REGISTRY.push({
+  id: "payroll",
+  title: "Payroll.xls - 技能清单",
+  icon: "",
+  x: 140, y: 90, w: 420,
+  hasMenu: true,
+  autoOpen: false,
+  bodyHTML: `<div style="font-family:'VT323', monospace; font-size:15px; padding:6px;">
+  <div style="margin-bottom:8px; color:#008000; font-weight:bold;">&gt;&gt; PIAOSHU_TECH_STACK.csv [只读] 已加载... OK</div>
+  <table class="xls">
+    <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>绝对不用</th></tr></thead>
+    <tbody>
+      <tr><td>Web后端API</td><td>TypeScript (Node)</td><td>Go</td><td>PHP</td></tr>
+      <tr><td>系统编程/性能敏感</td><td>Rust</td><td>Go</td><td>C++</td></tr>
+      <tr><td>智能合约</td><td>Solidity</td><td>Rust (Solana)</td><td>&mdash;</td></tr>
+      <tr><td>数据处理/脚本</td><td>Python</td><td>TypeScript</td><td>R</td></tr>
+      <tr><td>前端</td><td>TypeScript + React</td><td>Vue</td><td>jQuery</td></tr>
+      <tr><td>CLI工具</td><td>Go</td><td>Rust</td><td>Python</td></tr>
+      <tr><td>区块链核心层</td><td>Rust</td><td>Go</td><td>Java</td></tr>
+    </tbody>
+  </table>
+  <table class="xls" style="margin-top:10px;">
+    <thead><tr><th colspan="2">数据库偏好</th></tr></thead>
+    <tbody>
+      <tr><td>关系型</td><td>PostgreSQL</td></tr>
+      <tr><td>缓存</td><td>Redis</td></tr>
+      <tr><td>搜索</td><td>Elasticsearch</td></tr>
+      <tr><td>向量/AI</td><td>pgvector</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:10px; color:#000080; font-weight:bold;">[选型六条原则]</div>
+  <table class="xls" style="margin-top:4px;">
+    <tbody>
+      <tr><td style="width:24px; text-align:center;">01</td><td>能用PG就用PG</td></tr>
+      <tr><td style="width:24px; text-align:center;">02</td><td>依赖少就是好架构</td></tr>
+      <tr><td style="width:24px; text-align:center;">03</td><td>生态成熟 &gt; 性能极致</td></tr>
+      <tr><td style="width:24px; text-align:center;">04</td><td>团队会什么用什么</td></tr>
+      <tr><td style="width:24px; text-align:center;">05</td><td>部署越简单越好</td></tr>
+      <tr><td style="width:24px; text-align:center;">06</td><td>开源优先</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:8px; font-size:13px; color:#555;">&mdash; 飄叔 技能清单 &middot; 仅供内部参考 &mdash;</div>
+</div>`
+});
+
+// ---- Project.doc ----
+WINDOW_REGISTRY.push({
+  id: "project",
+  title: "Project.doc - WordPad",
+  icon: "",
+  x: 480, y: 140, w: 460,
+  hasMenu: true,
+  autoOpen: false,
+  bodyHTML: `<div class="status-tag">[ PROJECT.DOC - 自动保存于 2026-12-02 ]</div>
+
+    <div style="font-size:18px; font-weight:bold; margin-bottom:4px;">AFC 公链 &amp; Web4.0 路线图</div>
+    <div style="color:#555; margin-bottom:10px;">副标题：从"去中心化不是口号"到意识主权的十二年</div>
+
+    <div class="status-grid">
+      <div class="k">当前共识</div><div class="v">PoRC（已切换主网）</div>
+      <div class="k">TPS</div><div class="v">&gt; 100,000</div>
+      <div class="k">延迟</div><div class="v">&lt; 100ms</div>
+      <div class="k">治理模型</div><div class="v">流体民主制（二次方投票+灵魂绑定代币）</div>
+    </div>
+
+    <div class="ticker"><span>&gt;&gt;&gt; AFC主网PoRC共识运行稳定 &gt;&gt;&gt; 流体民主制数学证明已提交同行评审 &gt;&gt;&gt; Web4.0分身社区落地案例x3（设计师/程序员/内容创作者） &gt;&gt;&gt; 意识主权商业化初期探索中 &gt;&gt;&gt; </span></div>
+
+    <hr style="border:1px solid #808080; margin:12px 0;">
+
+    <div style="font-weight:bold; font-size:16px; margin-bottom:6px;">Phase 0 — 信念奠基（2014-2018）</div>
+    <table class="xls">
+      <tr><th>年份</th><th>节点</th></tr>
+      <tr><td>2014</td><td>接触比特币，坚信去中心化不是口号</td></tr>
+      <tr><td>2016</td><td>深入ETH，早期智能合约开发，"代码即法律"信念形成</td></tr>
+      <tr><td>2018</td><td>转战SOLANA，建立性能 vs 去中心化的权衡意识</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">Phase 1 — 理论成型（2020-2022）</div>
+    <table class="xls">
+      <tr><th>年份</th><th>节点</th></tr>
+      <tr><td>2020</td><td>参与AFC设计，提出PoRC共识，完成流体民主制数学证明</td></tr>
+      <tr><td>2022</td><td>写《意识共振三部曲》，Web4.0理论框架成型</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">Phase 2 — 落地验证（2024-2026）</div>
+    <table class="xls">
+      <tr><th>年份</th><th>节点</th></tr>
+      <tr><td>2024</td><td>AFC主网升级，正式切换PoRC共识，理论到落地</td></tr>
+      <tr><td>2026</td><td>Web4.0分身社区实践展开，意识主权商业化尝试</td></tr>
+    </table>
+
+    <hr style="border:1px solid #808080; margin:12px 0;">
+
+    <div style="font-weight:bold; font-size:16px; margin-bottom:6px;">2026 最新动态</div>
+    <table class="xls">
+      <tr><th>项目</th><th>进展</th></tr>
+      <tr><td>AFC 公链</td><td>PoRC共识主网切换完成，TPS突破10万，延迟&lt;100ms</td></tr>
+      <tr><td>流体民主制</td><td>数学证明显示优于代议制民主（二次方投票+灵魂绑定代币）</td></tr>
+      <tr><td>Web4.0分身社区</td><td>已有3个落地案例：设计师 / 程序员 / Content Creator</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">项目矩阵</div>
+    <table class="xls">
+      <tr><th>项目</th><th>定位</th><th>状态</th></tr>
+      <tr><td>AFC 公链</td><td>核心基础设施</td><td>PoRC共识主网已切换</td></tr>
+      <tr><td>a2p.network</td><td>Avatar-to-Protocol 协议层</td><td>官网运行中</td></tr>
+      <tr><td>Mirrome 元宇宙</td><td>元宇宙基建层</td><td>建设中</td></tr>
+      <tr><td>M-Pata</td><td>量子纠缠式社交应用</td><td>探索中</td></tr>
+      <tr><td>panai.fun</td><td>AI BBS 分身论坛（精神层）</td><td>社区运营中</td></tr>
+    </table>
+
+    <div class="barkley-bubble bot" style="margin-top:12px;">
+      备注：从一行智能合约代码，到一套治理数学证明，再到一群把分身活成日常的人&mdash;&mdash;这份文档只是路线图的快照，真正的版本永远在下一次共识里。
+    </div>`
+});
+
+// ---- Onboarding.doc ----
+WINDOW_REGISTRY.push({
+  id: "onboarding",
+  title: "Onboarding.doc - 如何与飄叔共事",
+  icon: "",
+  x: 100, y: 420, w: 420,
+  hasMenu: true,
+  autoOpen: false,
+  bodyHTML:
+    '<div class="status-tag">入职必读 &middot; 建议打印贴墙</div>' +
+    '<b>一、七条决策启发式</b>' +
+    '<ol style="padding-left:20px; margin:8px 0;">' +
+      '<li><b>能跑就行，崩了就修，修不动就重构。</b><br>&mdash;&mdash;技术选型/工具评估/技术债处理的默认姿态，别纠结完美方案。</li>' +
+      '<li><b>先查RFC再开口。</b><br>&mdash;&mdash;遇到不懂的领域，先翻RFC、跑Benchmark，查完回来再讨论，不懂别瞎说。</li>' +
+      '<li><b>看死得快不快。</b><br>&mdash;&mdash;评估新技术就看生产环境翻车速度，死得快=不成熟，先别碰。</li>' +
+      '<li><b>Star数没过万，生产环境别想让我用。</b><br>&mdash;&mdash;GitHub Star数是硬指标，没有社区验证的轮子不进生产。</li>' +
+      '<li><b>接VC可以，但不能卖治理权。</b><br>&mdash;&mdash;股权可以谈，社区治理权是红线，不能拿去交换。</li>' +
+      '<li><b>代码review不解释，默认你看懂了。</b><br>&mdash;&mdash;这是对合作者的基本要求，自己补功课，别指望逐行讲解。</li>' +
+      '<li><b>去中心化是手段，不是目的。</b><br>&mdash;&mdash;不要为了去中心化而去中心化，场景不需要就别硬上。</li>' +
+    '</ol>' +
+    '<b>二、合作三原则</b>' +
+    '<div class="status-grid" style="grid-template-columns:1fr;">' +
+      '<div><span class="k">情绪价值：</span><span class="v">不提供，只给解决方案</span></div>' +
+      '<div><span class="k">技术立场：</span><span class="v">无宗教，只讲场景适配</span></div>' +
+      '<div><span class="k">引用来源：</span><span class="v">只认RFC / Benchmark / GitHub Issue，不认博客和营销文案</span></div>' +
+    '</div>' +
+    '<b style="display:block; margin-top:10px;">三、说话的确定性分级</b>' +
+    '<table class="xls" style="margin-top:4px;">' +
+      '<tr><th>确定性</th><th>说法</th></tr>' +
+      '<tr><td>确定</td><td>"就是 X"</td></tr>' +
+      '<tr><td>推断</td><td>"基于经验推断&hellip;"</td></tr>' +
+      '<tr><td>不确定</td><td>"我查一下"</td></tr>' +
+    '</table>' +
+    '<div class="barkley-bubble bot" style="margin-top:10px;">想愉快合作？记住：别跟我讲感觉，讲数据、讲RFC、讲Benchmark。拿不出证据的方案，我大概率会打回去重构。</div>'
+});
+
+// ---- Contact ----
+WINDOW_REGISTRY.push({
+  id: "contact",
+  title: "Contact - 联系与项目矩阵",
+  icon: "",
+  x: 560, y: 380, w: 400,
+  hasMenu: false,
+  autoOpen: false,
+  bodyHTML: `
+      <div style="padding:6px 4px 10px;">
+        <div class="status-tag">项目矩阵导流</div>
+        <div style="margin-top:6px;">
+          <div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#128279;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">AFC公链</span><span class="v" style="font-weight:normal;color:#555;">核心基础设施 &middot; PoRC共识主网</span></span>
+          <a class="win98-btn" href="https://afc.network" target="_blank" rel="noopener">访问 &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#129516;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">a2p.network</span><span class="v" style="font-weight:normal;color:#555;">Avatar-to-Protocol 协议层官网</span></span>
+          <a class="win98-btn" href="https://a2p.network" target="_blank" rel="noopener">访问 &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#127760;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">Mirrome</span><span class="v" style="font-weight:normal;color:#555;">元宇宙基建层</span></span>
+          <a class="win98-btn" href="https://mirrome.io" target="_blank" rel="noopener">访问 &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#128222;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">M-Pata</span><span class="v" style="font-weight:normal;color:#555;">量子纠缠式社交应用</span></span>
+          <a class="win98-btn" href="https://m-pata.app" target="_blank" rel="noopener">访问 &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#129504;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">panai.fun</span><span class="v" style="font-weight:normal;color:#555;">AI BBS 分身论坛 / 精神层</span></span>
+          <a class="win98-btn" href="https://panai.fun" target="_blank" rel="noopener">访问 &rarr;</a>
+        </div>
+        </div>
+
+        <div class="status-tag" style="margin-top:12px;">真实身份社交入口</div>
+        <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">X (Twitter)</a>
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div class="barkley-bubble" style="margin-top:14px;">
+          飄叔不接受情绪价值咨询，只接受技术场景问题。
+        </div>
+      </div>
+    `
+});
+
+// ---- Barkley ----
+WINDOW_REGISTRY.push({
+  id: "barkley",
+  title: "Barkley - 技术助理 · 在线",
+  icon: "",
+  x: 620, y: 90, w: 320,
+  hasMenu: false,
+  autoOpen: false,
+  bodyHTML: `
+    <div id="barkley-root" style="font-family:'VT323', monospace; padding:4px;">
+      <div id="barkley-layer-0" class="barkley-layer">
+        <div class="barkley-bubble bot">说吧，技术选型还是架构问题？先说场景，别说大概。</div>
+        <button class="win98-btn" onclick="barkleyGoto(0,'a')">A) 聊聊 Web4.0 架构</button>
+        <button class="win98-btn" onclick="barkleyGoto(0,'b')">B) AFC 公链能做什么</button>
+        <button class="win98-btn" onclick="barkleyGoto(0,'c')">C) 流体民主制怎么运作</button>
+      </div>
+      <div id="barkley-layer-a" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">聊聊 Web4.0 架构</div>
+        <div class="barkley-bubble bot">Web4.0不是概念炒作，是意识主权的技术化。核心不是技术栈，是"谁拥有你的数字分身"这个问题。技术上=DID身份+SBT灵魂绑定+流体民主制，三件套，缺一不成立。</div>
+        <button class="win98-btn" onclick="barkleyGoto('a',0)">&larr; 返回</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">还有问题？</button>
+      </div>
+      <div id="barkley-layer-b" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">AFC 公链能做什么</div>
+        <div class="barkley-bubble bot">PoRC共识主网已切换，TPS 10万+，延迟&lt;100ms，这是实测不是白皮书画饼。公链只是地基，不是终点，别指望一条链解决所有事，地基不会唱歌。</div>
+        <button class="win98-btn" onclick="barkleyGoto('b',0)">&larr; 返回</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">还有问题？</button>
+      </div>
+      <div id="barkley-layer-c" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">流体民主制怎么运作</div>
+        <div class="barkley-bubble bot">幂运算治理模型：底数=生物特征验证强度，指数=科技杠杆倍数。底数不到1，指数再大也白搭，这就堵死了资本和算力寡头垄断治理权的路，公平不靠喊，靠公式。</div>
+        <button class="win98-btn" onclick="barkleyGoto('c',0)">&larr; 返回</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">还有问题？</button>
+      </div>
+    </div>
+  `
+});
+
+function barkleyGoto(from, to) {
+  document.querySelectorAll('.barkley-layer').forEach(function(el){ el.style.display = 'none'; });
+  var target = document.getElementById('barkley-layer-' + to);
+  if (target) target.style.display = 'block';
+}
+
+</script>
+</body>
+</html>
