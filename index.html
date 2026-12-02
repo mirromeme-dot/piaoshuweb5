@@ -10,18 +10,19 @@
 <div id="desktop">
 
   <div id="icons">
-    <div class="icon" data-open="status"><div class="glyph">&#128246;</div><span>Status.exe</span></div>
-    <div class="icon" data-open="about"><div class="glyph">&#128196;</div><span>About.txt</span></div>
-    <div class="icon" data-open="payroll"><div class="glyph">&#128202;</div><span>Payroll.xls</span></div>
-    <div class="icon" data-open="project"><div class="glyph">&#128220;</div><span>Project.doc</span></div>
-    <div class="icon" data-open="onboarding"><div class="glyph">&#128221;</div><span>Onboarding.doc</span></div>
-    <div class="icon" data-open="contact"><div class="glyph">&#128231;</div><span>Contact</span></div>
-    <div class="icon" data-open="barkley"><div class="glyph">&#128030;</div><span>Barkley</span></div>
+    <div class="icon" data-open="status"><div class="glyph">&#128246;</div><span data-i18n-icon="status">Status.exe</span></div>
+    <div class="icon" data-open="about"><div class="glyph">&#128196;</div><span data-i18n-icon="about">About.txt</span></div>
+    <div class="icon" data-open="payroll"><div class="glyph">&#128202;</div><span data-i18n-icon="payroll">Payroll.xls</span></div>
+    <div class="icon" data-open="project"><div class="glyph">&#128220;</div><span data-i18n-icon="project">Project.doc</span></div>
+    <div class="icon" data-open="onboarding"><div class="glyph">&#128221;</div><span data-i18n-icon="onboarding">Onboarding.doc</span></div>
+    <div class="icon" data-open="contact"><div class="glyph">&#128231;</div><span data-i18n-icon="contact">Contact</span></div>
+    <div class="icon" data-open="barkley"><div class="glyph">&#128030;</div><span data-i18n-icon="barkley">Barkley</span></div>
   </div>
 
   <div id="taskbar">
     <div id="start-btn">&#8862; Start</div>
     <div id="task-items"></div>
+    <div id="lang-switch" title="Switch language / 切换语言">中 / EN</div>
     <div id="clock">CN 16:52</div>
   </div>
 
@@ -31,15 +32,23 @@
 <script>
 var WINDOW_REGISTRY = [];
 
+// ============================================================
+// 每个窗口条目包含 titleZh/titleEn、bodyHTML_zh/bodyHTML_en
+// 引擎会根据当前语言状态选用对应字段
+// ============================================================
+
 // ---- Status.exe ----
 WINDOW_REGISTRY.push({
   id: "status",
-  title: "Status.exe — 飄叔・实时状态",
+  titleZh: "Status.exe — 飄叔・实时状态",
+  titleEn: "Status.exe — Piaoshu Live Status",
+  iconZh: "Status.exe",
+  iconEn: "Status.exe",
   icon: "",
   x: 110, y: 50, w: 400,
   hasMenu: false,
   autoOpen: true,
-  bodyHTML: '<span class="status-tag">在岗中 · ONLINE</span>' +
+  bodyHTML_zh: '<span class="status-tag">在岗中 · ONLINE</span>' +
     '<div class="status-grid">' +
       '<div class="k">当前身份</div><div class="v">AFC公链首席架构师</div>' +
       '<div class="k">理论版本</div><div class="v">Web4.0 / v2.0</div>' +
@@ -48,18 +57,31 @@ WINDOW_REGISTRY.push({
       '<div class="k">代码即</div><div class="v">法律</div>' +
       '<div class="k">架构即</div><div class="v">人格</div>' +
     '</div>' +
-    '<div class="ticker"><span>&gt;&gt; AFC主网TPS突破10万，延迟&lt;100ms &nbsp;//&nbsp; Web4.0分身社区落地案例已上线3个 &nbsp;//&nbsp; 流体民主制数学证明已发布 &nbsp;//&nbsp; 接VC可以，但不能卖治理权 &gt;&gt;</span></div>'
+    '<div class="ticker"><span>&gt;&gt; AFC主网TPS突破10万，延迟&lt;100ms &nbsp;//&nbsp; Web4.0分身社区落地案例已上线3个 &nbsp;//&nbsp; 流体民主制数学证明已发布 &nbsp;//&nbsp; 接VC可以，但不能卖治理权 &gt;&gt;</span></div>',
+  bodyHTML_en: '<span class="status-tag">ON SHIFT &middot; ONLINE</span>' +
+    '<div class="status-grid">' +
+      '<div class="k">Current role</div><div class="v">Chief Architect, AFC Chain</div>' +
+      '<div class="k">Theory version</div><div class="v">Web4.0 / v2.0</div>' +
+      '<div class="k">Consensus</div><div class="v">PoRC (mainnet switched)</div>' +
+      '<div class="k">Live projects</div><div class="v">5</div>' +
+      '<div class="k">Code is</div><div class="v">law</div>' +
+      '<div class="k">Architecture is</div><div class="v">personality</div>' +
+    '</div>' +
+    '<div class="ticker"><span>&gt;&gt; AFC mainnet TPS past 100k, latency &lt;100ms &nbsp;//&nbsp; 3 Web4.0 avatar community pilots live &nbsp;//&nbsp; Fluid democracy math proof published &nbsp;//&nbsp; VC money is fine, governance rights are not for sale &gt;&gt;</span></div>'
 });
 
 // ---- About.txt ----
 WINDOW_REGISTRY.push({
   id: "about",
-  title: "About.txt - 记事本",
+  titleZh: "About.txt - 记事本",
+  titleEn: "About.txt - Notepad",
+  iconZh: "About.txt",
+  iconEn: "About.txt",
   icon: "",
   x: 420, y: 90, w: 420, h: 340,
   hasMenu: true,
   autoOpen: true,
-  bodyHTML: '<pre style="white-space:pre-wrap; font-family:\'VT323\',monospace; font-size:16px; margin:0;">' +
+  bodyHTML_zh: '<pre style="white-space:pre-wrap; font-family:\'VT323\',monospace; font-size:16px; margin:0;">' +
 '========================================\n' +
 '  ABOUT.TXT :: 关于飄叔 (Piaoshu)\n' +
 '========================================\n\n' +
@@ -74,18 +96,37 @@ WINDOW_REGISTRY.push({
 '不谈信仰，只谈场景。\n' +
 '能跑就行，崩了就修，修不动就重构。\n\n' +
 '不提供情绪价值，只提供解决方案。\n\n' +
-'[光标闪烁...]</pre>'
+'[光标闪烁...]</pre>',
+  bodyHTML_en: '<pre style="white-space:pre-wrap; font-family:\'VT323\',monospace; font-size:16px; margin:0;">' +
+'========================================\n' +
+'  ABOUT.TXT :: About Piaoshu\n' +
+'========================================\n\n' +
+'Ten years full-stack. First line of code I ever wrote was Solidity.\n' +
+'Left fingerprints at Google / OpenAI / ETH / SOLANA.\n\n' +
+'Core designer of AFC Chain. Inventor of PoRC consensus.\n\n' +
+'Creed: Code is law. Architecture is personality.\n\n' +
+'Working on three things right now:\n' +
+'  1. AFC Chain upgrade (PoRC mainnet switched)\n' +
+'  2. Web4.0 avatar community rollout\n' +
+'  3. Fluid democracy math proof\n\n' +
+'No faith, only scenarios.\n' +
+'If it runs, ship it. If it breaks, fix it. If it cannot be fixed, rebuild it.\n\n' +
+'No emotional support here. Solutions only.\n\n' +
+'[Cursor blinking...]</pre>'
 });
 
 // ---- Payroll.xls ----
 WINDOW_REGISTRY.push({
   id: "payroll",
-  title: "Payroll.xls - 技能清单",
+  titleZh: "Payroll.xls - 技能清单",
+  titleEn: "Payroll.xls - Skill Sheet",
+  iconZh: "Payroll.xls",
+  iconEn: "Payroll.xls",
   icon: "",
   x: 140, y: 90, w: 420,
   hasMenu: true,
   autoOpen: false,
-  bodyHTML: `<div style="font-family:'VT323', monospace; font-size:15px; padding:6px;">
+  bodyHTML_zh: `<div style="font-family:'VT323', monospace; font-size:15px; padding:6px;">
   <div style="margin-bottom:8px; color:#008000; font-weight:bold;">&gt;&gt; PIAOSHU_TECH_STACK.csv [只读] 已加载... OK</div>
   <table class="xls">
     <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>绝对不用</th></tr></thead>
@@ -120,18 +161,57 @@ WINDOW_REGISTRY.push({
     </tbody>
   </table>
   <div style="margin-top:8px; font-size:13px; color:#555;">&mdash; 飄叔 技能清单 &middot; 仅供内部参考 &mdash;</div>
+</div>`,
+  bodyHTML_en: `<div style="font-family:'VT323', monospace; font-size:15px; padding:6px;">
+  <div style="margin-bottom:8px; color:#008000; font-weight:bold;">&gt;&gt; PIAOSHU_TECH_STACK.csv [READ-ONLY] loaded... OK</div>
+  <table class="xls">
+    <thead><tr><th>Scenario</th><th>First Choice</th><th>Backup</th><th>Never Touch</th></tr></thead>
+    <tbody>
+      <tr><td>Web Backend API</td><td>TypeScript (Node)</td><td>Go</td><td>PHP</td></tr>
+      <tr><td>Systems/Perf-Critical</td><td>Rust</td><td>Go</td><td>C++</td></tr>
+      <tr><td>Smart Contracts</td><td>Solidity</td><td>Rust (Solana)</td><td>&mdash;</td></tr>
+      <tr><td>Data/Scripting</td><td>Python</td><td>TypeScript</td><td>R</td></tr>
+      <tr><td>Frontend</td><td>TypeScript + React</td><td>Vue</td><td>jQuery</td></tr>
+      <tr><td>CLI Tools</td><td>Go</td><td>Rust</td><td>Python</td></tr>
+      <tr><td>Blockchain Core Layer</td><td>Rust</td><td>Go</td><td>Java</td></tr>
+    </tbody>
+  </table>
+  <table class="xls" style="margin-top:10px;">
+    <thead><tr><th colspan="2">Database Preferences</th></tr></thead>
+    <tbody>
+      <tr><td>Relational</td><td>PostgreSQL</td></tr>
+      <tr><td>Cache</td><td>Redis</td></tr>
+      <tr><td>Search</td><td>Elasticsearch</td></tr>
+      <tr><td>Vector/AI</td><td>pgvector</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:10px; color:#000080; font-weight:bold;">[Six Rules for Picking Tech]</div>
+  <table class="xls" style="margin-top:4px;">
+    <tbody>
+      <tr><td style="width:24px; text-align:center;">01</td><td>If PG can do it, use PG.</td></tr>
+      <tr><td style="width:24px; text-align:center;">02</td><td>Fewer dependencies equal better architecture.</td></tr>
+      <tr><td style="width:24px; text-align:center;">03</td><td>Mature ecosystem &gt; raw performance.</td></tr>
+      <tr><td style="width:24px; text-align:center;">04</td><td>Use what the team already knows.</td></tr>
+      <tr><td style="width:24px; text-align:center;">05</td><td>The simpler the deploy, the better.</td></tr>
+      <tr><td style="width:24px; text-align:center;">06</td><td>Open source first.</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:8px; font-size:13px; color:#555;">&mdash; Piaoshu Skill Sheet &middot; Internal reference only &mdash;</div>
 </div>`
 });
 
 // ---- Project.doc ----
 WINDOW_REGISTRY.push({
   id: "project",
-  title: "Project.doc - WordPad",
+  titleZh: "Project.doc - WordPad",
+  titleEn: "Project.doc - WordPad",
+  iconZh: "Project.doc",
+  iconEn: "Project.doc",
   icon: "",
   x: 480, y: 140, w: 460,
   hasMenu: true,
   autoOpen: false,
-  bodyHTML: `<div class="status-tag">[ PROJECT.DOC - 自动保存于 2026-12-02 ]</div>
+  bodyHTML_zh: `<div class="status-tag">[ PROJECT.DOC - 自动保存于 2026-12-02 ]</div>
 
     <div style="font-size:18px; font-weight:bold; margin-bottom:4px;">AFC 公链 &amp; Web4.0 路线图</div>
     <div style="color:#555; margin-bottom:10px;">副标题：从"去中心化不是口号"到意识主权的十二年</div>
@@ -191,18 +271,82 @@ WINDOW_REGISTRY.push({
 
     <div class="barkley-bubble bot" style="margin-top:12px;">
       备注：从一行智能合约代码，到一套治理数学证明，再到一群把分身活成日常的人&mdash;&mdash;这份文档只是路线图的快照，真正的版本永远在下一次共识里。
+    </div>`,
+  bodyHTML_en: `<div class="status-tag">[ PROJECT.DOC - Autosaved on 2026-12-02 ]</div>
+
+    <div style="font-size:18px; font-weight:bold; margin-bottom:4px;">AFC Chain &amp; Web4.0 Roadmap</div>
+    <div style="color:#555; margin-bottom:10px;">Subtitle: Twelve years from "decentralization is not a slogan" to consciousness sovereignty</div>
+
+    <div class="status-grid">
+      <div class="k">Current Consensus</div><div class="v">PoRC (mainnet switched)</div>
+      <div class="k">TPS</div><div class="v">&gt; 100,000</div>
+      <div class="k">Latency</div><div class="v">&lt; 100ms</div>
+      <div class="k">Governance Model</div><div class="v">Fluid Democracy (quadratic voting + soul-bound tokens)</div>
+    </div>
+
+    <div class="ticker"><span>&gt;&gt;&gt; AFC mainnet PoRC consensus running stable &gt;&gt;&gt; Fluid Democracy math proof submitted for peer review &gt;&gt;&gt; Web4.0 avatar community has 3 live cases (designer/programmer/content creator) &gt;&gt;&gt; Early exploration of consciousness sovereignty monetization underway &gt;&gt;&gt; </span></div>
+
+    <hr style="border:1px solid #808080; margin:12px 0;">
+
+    <div style="font-weight:bold; font-size:16px; margin-bottom:6px;">Phase 0 — Laying the Conviction (2014-2018)</div>
+    <table class="xls">
+      <tr><th>Year</th><th>Milestone</th></tr>
+      <tr><td>2014</td><td>First touched Bitcoin, convinced decentralization is not a slogan</td></tr>
+      <tr><td>2016</td><td>Deep dive into ETH, early smart contract dev, "code is law" belief took shape</td></tr>
+      <tr><td>2018</td><td>Moved to SOLANA, built awareness of the performance vs. decentralization trade-off</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">Phase 1 — Theory Takes Shape (2020-2022)</div>
+    <table class="xls">
+      <tr><th>Year</th><th>Milestone</th></tr>
+      <tr><td>2020</td><td>Joined AFC design, proposed PoRC consensus, completed the Fluid Democracy math proof</td></tr>
+      <tr><td>2022</td><td>Wrote the Consciousness Resonance Trilogy, Web4.0 theory framework took shape</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">Phase 2 — Verified in the Field (2024-2026)</div>
+    <table class="xls">
+      <tr><th>Year</th><th>Milestone</th></tr>
+      <tr><td>2024</td><td>AFC mainnet upgrade, officially switched to PoRC consensus, theory into practice</td></tr>
+      <tr><td>2026</td><td>Web4.0 avatar community rollout begins, consciousness sovereignty monetization attempts</td></tr>
+    </table>
+
+    <hr style="border:1px solid #808080; margin:12px 0;">
+
+    <div style="font-weight:bold; font-size:16px; margin-bottom:6px;">2026 Latest Updates</div>
+    <table class="xls">
+      <tr><th>Project</th><th>Progress</th></tr>
+      <tr><td>AFC Chain</td><td>PoRC consensus mainnet switch complete, TPS broke 100K, latency &lt;100ms</td></tr>
+      <tr><td>Fluid Democracy</td><td>Math proof shows it outperforms representative democracy (quadratic voting + soul-bound tokens)</td></tr>
+      <tr><td>Web4.0 Avatar Community</td><td>3 live cases so far: designer / programmer / Content Creator</td></tr>
+    </table>
+
+    <div style="font-weight:bold; font-size:16px; margin:12px 0 6px;">Project Matrix</div>
+    <table class="xls">
+      <tr><th>Project</th><th>Role</th><th>Status</th></tr>
+      <tr><td>AFC Chain</td><td>Core infrastructure</td><td>PoRC consensus mainnet switched</td></tr>
+      <tr><td>a2p.network</td><td>Avatar-to-Protocol layer</td><td>Site live</td></tr>
+      <tr><td>Mirrome Metaverse</td><td>Metaverse infrastructure layer</td><td>Under construction</td></tr>
+      <tr><td>M-Pata</td><td>Quantum-entanglement-style social app</td><td>Exploring</td></tr>
+      <tr><td>panai.fun</td><td>AI BBS avatar forum (spiritual layer)</td><td>Community running</td></tr>
+    </table>
+
+    <div class="barkley-bubble bot" style="margin-top:12px;">
+      Note: From one line of smart contract code, to a full governance math proof, to a bunch of people actually living as their avatars day to day&mdash;&mdash;this doc is just a snapshot of the roadmap. The real version always lives in the next consensus round.
     </div>`
 });
 
 // ---- Onboarding.doc ----
 WINDOW_REGISTRY.push({
   id: "onboarding",
-  title: "Onboarding.doc - 如何与飄叔共事",
+  titleZh: "Onboarding.doc - 如何与飄叔共事",
+  titleEn: "Onboarding.doc - Working With Piaoshu",
+  iconZh: "Onboarding.doc",
+  iconEn: "Onboarding.doc",
   icon: "",
   x: 100, y: 420, w: 420,
   hasMenu: true,
   autoOpen: false,
-  bodyHTML:
+  bodyHTML_zh:
     '<div class="status-tag">入职必读 &middot; 建议打印贴墙</div>' +
     '<b>一、七条决策启发式</b>' +
     '<ol style="padding-left:20px; margin:8px 0;">' +
@@ -227,18 +371,47 @@ WINDOW_REGISTRY.push({
       '<tr><td>推断</td><td>"基于经验推断&hellip;"</td></tr>' +
       '<tr><td>不确定</td><td>"我查一下"</td></tr>' +
     '</table>' +
-    '<div class="barkley-bubble bot" style="margin-top:10px;">想愉快合作？记住：别跟我讲感觉，讲数据、讲RFC、讲Benchmark。拿不出证据的方案，我大概率会打回去重构。</div>'
+    '<div class="barkley-bubble bot" style="margin-top:10px;">想愉快合作？记住：别跟我讲感觉，讲数据、讲RFC、讲Benchmark。拿不出证据的方案，我大概率会打回去重构。</div>',
+  bodyHTML_en:
+    '<div class="status-tag">Required Reading for Onboarding &middot; Print and Pin to Wall</div>' +
+    '<b>I. Seven Decision Heuristics</b>' +
+    '<ol style="padding-left:20px; margin:8px 0;">' +
+      '<li><b>If it runs, ship it. If it breaks, fix it. If it cannot be fixed, rewrite it.</b><br>&mdash;&mdash;Default stance for tech selection, tool evaluation, and tech debt handling. Do not obsess over the perfect solution.</li>' +
+      '<li><b>Check the RFC before you open your mouth.</b><br>&mdash;&mdash;When you hit a domain you do not know, go read the RFC, run the Benchmark first, then come back and talk. Do not guess.</li>' +
+      '<li><b>Watch how fast it dies.</b><br>&mdash;&mdash;Judge new tech by how fast it faceplants in production. Dies fast means not mature. Do not touch it yet.</li>' +
+      '<li><b>No GitHub Stars over 10k, no production use. Do not even ask.</b><br>&mdash;&mdash;Star count is a hard metric. No community validation, no place in production.</li>' +
+      '<li><b>Taking VC money is fine. Selling governance rights is not.</b><br>&mdash;&mdash;Equity is negotiable. Community governance is a red line, never trade it away.</li>' +
+      '<li><b>Code review comes with no explanation. You are assumed to already get it.</b><br>&mdash;&mdash;Basic requirement for collaborators. Do your own homework, do not expect a line-by-line walkthrough.</li>' +
+      '<li><b>Decentralization is a means, not an end.</b><br>&mdash;&mdash;Do not decentralize for the sake of decentralizing. If the scenario does not need it, do not force it.</li>' +
+    '</ol>' +
+    '<b>II. Three Principles of Collaboration</b>' +
+    '<div class="status-grid" style="grid-template-columns:1fr;">' +
+      '<div><span class="k">Emotional support:</span><span class="v">Not provided. Solutions only.</span></div>' +
+      '<div><span class="k">Tech stance:</span><span class="v">No religion, only fit-for-scenario</span></div>' +
+      '<div><span class="k">Citations:</span><span class="v">Only RFC / Benchmark / GitHub Issue count. Blog posts and marketing copy do not.</span></div>' +
+    '</div>' +
+    '<b style="display:block; margin-top:10px;">III. Certainty Tiers in How I Talk</b>' +
+    '<table class="xls" style="margin-top:4px;">' +
+      '<tr><th>Certainty</th><th>Phrasing</th></tr>' +
+      '<tr><td>Certain</td><td>"It is X"</td></tr>' +
+      '<tr><td>Inferred</td><td>"Based on experience, I would guess&hellip;"</td></tr>' +
+      '<tr><td>Unsure</td><td>"Let me go check"</td></tr>' +
+    '</table>' +
+    '<div class="barkley-bubble bot" style="margin-top:10px;">Want a smooth collaboration? Remember: do not talk to me about feelings. Talk data, talk RFC, talk Benchmark. Bring me a plan with no evidence, and odds are I will send it back for a rewrite.</div>'
 });
 
 // ---- Contact ----
 WINDOW_REGISTRY.push({
   id: "contact",
-  title: "Contact - 联系与项目矩阵",
+  titleZh: "Contact - 联系与项目矩阵",
+  titleEn: "Contact - Links and Project Matrix",
+  iconZh: "Contact",
+  iconEn: "Contact",
   icon: "",
   x: 560, y: 380, w: 400,
   hasMenu: false,
   autoOpen: false,
-  bodyHTML: `
+  bodyHTML_zh: `
       <div style="padding:6px 4px 10px;">
         <div class="status-tag">项目矩阵导流</div>
         <div style="margin-top:6px;">
@@ -276,18 +449,60 @@ WINDOW_REGISTRY.push({
           飄叔不接受情绪价值咨询，只接受技术场景问题。
         </div>
       </div>
+    `,
+  bodyHTML_en: `
+      <div style="padding:6px 4px 10px;">
+        <div class="status-tag">Project Matrix Links</div>
+        <div style="margin-top:6px;">
+          <div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#128279;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">AFC Chain</span><span class="v" style="font-weight:normal;color:#555;">Core infrastructure &middot; PoRC consensus mainnet</span></span>
+          <a class="win98-btn" href="https://afc.network" target="_blank" rel="noopener">Visit &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#129516;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">a2p.network</span><span class="v" style="font-weight:normal;color:#555;">Avatar-to-Protocol layer, official site</span></span>
+          <a class="win98-btn" href="https://a2p.network" target="_blank" rel="noopener">Visit &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#127760;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">Mirrome</span><span class="v" style="font-weight:normal;color:#555;">Metaverse infrastructure layer</span></span>
+          <a class="win98-btn" href="https://mirrome.io" target="_blank" rel="noopener">Visit &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#128222;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">M-Pata</span><span class="v" style="font-weight:normal;color:#555;">Quantum-entanglement style social app</span></span>
+          <a class="win98-btn" href="https://m-pata.app" target="_blank" rel="noopener">Visit &rarr;</a>
+        </div><div class="status-grid" style="grid-template-columns:28px 1fr auto; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #aaa;">
+          <span style="font-size:18px;">&#129504;</span>
+          <span><span class="k" style="display:block;font-weight:bold;color:#000;">panai.fun</span><span class="v" style="font-weight:normal;color:#555;">AI BBS avatar forum / spirit layer</span></span>
+          <a class="win98-btn" href="https://panai.fun" target="_blank" rel="noopener">Visit &rarr;</a>
+        </div>
+        </div>
+
+        <div class="status-tag" style="margin-top:12px;">Real-Identity Social Links</div>
+        <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">X (Twitter)</a>
+          <a class="win98-btn" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div class="barkley-bubble" style="margin-top:14px;">
+          Piaoshu does not do emotional support. Technical questions only.
+        </div>
+      </div>
     `
 });
 
 // ---- Barkley ----
 WINDOW_REGISTRY.push({
   id: "barkley",
-  title: "Barkley - 技术助理 · 在线",
+  titleZh: "Barkley - 技术助理 · 在线",
+  titleEn: "Barkley - Tech Assistant - Online",
+  iconZh: "Barkley",
+  iconEn: "Barkley",
   icon: "",
   x: 620, y: 90, w: 320,
   hasMenu: false,
   autoOpen: false,
-  bodyHTML: `
+  bodyHTML_zh: `
     <div id="barkley-root" style="font-family:'VT323', monospace; padding:4px;">
       <div id="barkley-layer-0" class="barkley-layer">
         <div class="barkley-bubble bot">说吧，技术选型还是架构问题？先说场景，别说大概。</div>
@@ -314,6 +529,34 @@ WINDOW_REGISTRY.push({
         <button class="win98-btn" onclick="openWindowById('contact')">还有问题？</button>
       </div>
     </div>
+  `,
+  bodyHTML_en: `
+    <div id="barkley-root" style="font-family:'VT323', monospace; padding:4px;">
+      <div id="barkley-layer-0" class="barkley-layer">
+        <div class="barkley-bubble bot">Speak up. Tech stack or architecture? Give me the scenario first, skip the fluff.</div>
+        <button class="win98-btn" onclick="barkleyGoto(0,'a')">A) Talk Web4.0 architecture</button>
+        <button class="win98-btn" onclick="barkleyGoto(0,'b')">B) What AFC chain can do</button>
+        <button class="win98-btn" onclick="barkleyGoto(0,'c')">C) How fluid democracy works</button>
+      </div>
+      <div id="barkley-layer-a" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">Talk Web4.0 architecture</div>
+        <div class="barkley-bubble bot">Web4.0 is not hype, it is consciousness sovereignty made technical. The core is not the stack, it is the question of who owns your digital avatar. Technically it is DID identity plus SBT soul-binding plus fluid democracy, a three-piece set, missing any one and it does not hold.</div>
+        <button class="win98-btn" onclick="barkleyGoto('a',0)">&larr; Back</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">Still got questions?</button>
+      </div>
+      <div id="barkley-layer-b" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">What AFC chain can do</div>
+        <div class="barkley-bubble bot">PoRC consensus mainnet is live, TPS past 100k, latency under 100ms, that is measured, not whitepaper fantasy. The chain is just the foundation, not the finish line. Do not expect one chain to solve everything, a foundation does not sing.</div>
+        <button class="win98-btn" onclick="barkleyGoto('b',0)">&larr; Back</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">Still got questions?</button>
+      </div>
+      <div id="barkley-layer-c" class="barkley-layer" style="display:none;">
+        <div class="barkley-bubble user">How fluid democracy works</div>
+        <div class="barkley-bubble bot">Power-function governance model: base equals biometric verification strength, exponent equals tech leverage multiplier. If the base is under 1, no exponent saves you. That is what blocks capital and compute oligarchs from monopolizing governance. Fairness is not shouted, it is formulated.</div>
+        <button class="win98-btn" onclick="barkleyGoto('c',0)">&larr; Back</button>
+        <button class="win98-btn" onclick="openWindowById('contact')">Still got questions?</button>
+      </div>
+    </div>
   `
 });
 
@@ -323,6 +566,53 @@ function barkleyGoto(from, to) {
   if (target) target.style.display = 'block';
 }
 
+// ============================================================
+// 语言切换逻辑
+// ============================================================
+var currentLang = 'zh';
+
+function getTitle(def) {
+  return currentLang === 'zh' ? def.titleZh : def.titleEn;
+}
+function getBody(def) {
+  return currentLang === 'zh' ? def.bodyHTML_zh : def.bodyHTML_en;
+}
+function getIconLabel(def) {
+  return currentLang === 'zh' ? def.iconZh : def.iconEn;
+}
+
+function applyLanguageToOpenWindows() {
+  WINDOW_REGISTRY.forEach(function(def) {
+    var winEl = openWindows[def.id];
+    if (!winEl) return;
+    var ttl = winEl.querySelector('.ttl');
+    if (ttl) ttl.textContent = (def.icon || '') + ' ' + getTitle(def);
+    var bodyEl = winEl.querySelector('.win-body');
+    if (bodyEl) bodyEl.innerHTML = getBody(def);
+    var taskItem = document.getElementById('task-' + def.id);
+    if (taskItem) taskItem.textContent = getTitle(def);
+  });
+  document.querySelectorAll('.icon[data-open]').forEach(function(icon) {
+    var id = icon.dataset.open;
+    var def = WINDOW_REGISTRY.find(function(w) { return w.id === id; });
+    if (!def) return;
+    var span = icon.querySelector('span[data-i18n-icon]');
+    if (span) span.textContent = getIconLabel(def);
+  });
+  document.documentElement.lang = currentLang === 'zh' ? 'zh' : 'en';
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  applyLanguageToOpenWindows();
+  var btn = document.getElementById('lang-switch');
+  if (btn) btn.textContent = currentLang === 'zh' ? '中 / EN' : 'EN / 中';
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  var langBtn = document.getElementById('lang-switch');
+  if (langBtn) langBtn.addEventListener('click', toggleLanguage);
+});
 </script>
 </body>
 </html>

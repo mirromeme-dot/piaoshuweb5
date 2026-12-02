@@ -2,7 +2,8 @@
 // ============================================================
 // Win98 窗口管理引擎（地基框架）
 // 内容模块通过向 WINDOW_REGISTRY 注册条目来接入，不需要改这段代码
-// 每个窗口条目规范: { id, title, icon, x, y, w, h, bodyHTML, hasMenu, autoOpen }
+// 每个窗口条目规范: { id, titleZh, titleEn, icon, x, y, w, h, bodyHTML_zh, bodyHTML_en, hasMenu, autoOpen }
+// 语言切换逻辑（currentLang/getTitle/getBody等）在 index.html 内联脚本中定义
 // ============================================================
 
 var zCounter = 10;
@@ -37,6 +38,15 @@ function makeDraggable(winEl, handleEl) {
   document.addEventListener('mouseup', function() { dragging = false; });
 }
 
+function resolveTitle(def) {
+  if (typeof getTitle === 'function') return getTitle(def);
+  return def.titleZh || def.title || def.id;
+}
+function resolveBody(def) {
+  if (typeof getBody === 'function') return getBody(def);
+  return def.bodyHTML_zh || def.bodyHTML || '';
+}
+
 function createWindow(def) {
   var win = document.createElement('div');
   win.className = 'win';
@@ -54,7 +64,7 @@ function createWindow(def) {
 
   win.innerHTML =
     '<div class="win-title">' +
-      '<span class="ttl">' + (def.icon || '') + ' ' + def.title + '</span>' +
+      '<span class="ttl">' + (def.icon || '') + ' ' + resolveTitle(def) + '</span>' +
       '<span class="btns">' +
         '<span data-act="min">_</span>' +
         '<span data-act="max">[ ]</span>' +
@@ -62,7 +72,7 @@ function createWindow(def) {
       '</span>' +
     '</div>' +
     menuHTML +
-    '<div class="win-body">' + def.bodyHTML + '</div>';
+    '<div class="win-body">' + resolveBody(def) + '</div>';
 
   document.getElementById('desktop').appendChild(win);
 
@@ -98,7 +108,7 @@ function createWindow(def) {
   });
 
   openWindows[def.id] = win;
-  addTaskbarItem(def.id, def.title);
+  addTaskbarItem(def.id, resolveTitle(def));
   bringToFront(win);
   return win;
 }
@@ -183,6 +193,34 @@ function initDesktopIcons() {
   });
 }
 
+function toggleStartMenu() {
+  var existing = document.getElementById('start-menu');
+  if (existing) {
+    existing.remove();
+    return;
+  }
+  var menu = document.createElement('div');
+  menu.id = 'start-menu';
+  menu.className = 'start-menu';
+  var items = WINDOW_REGISTRY.map(function(def) {
+    return '<div class="start-menu-item" data-open="' + def.id + '">' + (def.icon || '') + ' ' + resolveTitle(def) + '</div>';
+  }).join('');
+  menu.innerHTML = items;
+  document.getElementById('desktop').appendChild(menu);
+  menu.querySelectorAll('.start-menu-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      openWindowById(el.dataset.open);
+      menu.remove();
+    });
+  });
+  document.addEventListener('click', function closeMenuOnce(e) {
+    if (!menu.contains(e.target) && e.target.id !== 'start-btn') {
+      menu.remove();
+      document.removeEventListener('click', closeMenuOnce);
+    }
+  }, { capture: true });
+}
+
 window.addEventListener('DOMContentLoaded', function() {
   initDesktopIcons();
   updateClock();
@@ -191,7 +229,8 @@ window.addEventListener('DOMContentLoaded', function() {
   var autoOpen = WINDOW_REGISTRY.filter(function(w) { return w.autoOpen; });
   autoOpen.forEach(function(w) { createWindow(w); });
 
-  document.getElementById('start-btn').addEventListener('click', function() {
-    alert('飄叔的个人站没有开始菜单彩蛋（还没写）。');
+  document.getElementById('start-btn').addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleStartMenu();
   });
 });
