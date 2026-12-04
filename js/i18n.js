@@ -9,7 +9,7 @@
 
    本文件内容已替换为「飄叔」人格设定：Web4.0/Web5主权协议构建者、
    AA2P数字分身交互网络架构师、四位一体协议矩阵（answeb4.xyz /
-   Fly402.xyz / Web5.blog / 量化系统）的操盘手。dict.zh 与 dict.en
+   Flyx402.xyz / Web5.blog / 量化系统）的操盘手。dict.zh 与 dict.en
    的键位数量与命名完全沿用原模板（165 个），只替换文案内容。
    ===================================================================== */
 (function (global) {
@@ -51,7 +51,7 @@
     "main.eyebrow": "SOVEREIGN PROTOCOL · 2026",
     "main.slogan": "代码即法律，架构即人格。",
     "main.identity": "飄叔 —— AA2P数字分身交互网络底层架构师，四位一体协议矩阵的构建者。",
-    "main.tagline": "主权身份与解析（answeb4.xyz）、机器微支付清算（Fly402.xyz）、去中心化智能体市场（Web5.blog）、低频高风控量化系统——四位一体协议闭环，全部跑在生产环境，不是PPT。",
+    "main.tagline": "主权身份与解析（answeb4.xyz）、机器微支付清算（Flyx402.xyz）、去中心化智能体市场（Web5.blog）、低频高风控量化系统——四位一体协议闭环，全部跑在生产环境，不是PPT。",
     "main.openWorks": "打开协议矩阵",
     "main.openAbout": "关于我",
     "main.openNow": "现在在做什么",
@@ -126,7 +126,7 @@
 "     0xsoul.xyz）：Arc公链智能合约 +",
 "     IPFS分布式存储 + Docker CoreDNS，",
 "     锚定本体-分身-容器三层身份。",
-"   · 机器微支付与清算层（Fly402.xyz）：",
+"   · 机器微支付与清算层（Flyx402.xyz）：",
 "     基于HTTP 402状态码的抗审查微支付",
 "     网关，AI Agent间毫秒级零信任USDC结算。",
 "   · 去中心化劳动与智能体市场（Web5.blog）：",
@@ -195,7 +195,7 @@
     "contact.lead": "只读信息窗口：没有表单，没有客服机器人。谈协议漏洞、机器支付套利、流体民主制，或者烧烤腰子火候，欢迎来聊。",
     "contact.mail": "answeb4.xyz",
     "contact.x": "0xsoul.xyz",
-    "contact.tg": "Fly402.xyz",
+    "contact.tg": "Flyx402.xyz",
     "contact.wechat": "Web5.blog",
     "contact.archive": "Telegram",
     "contact.todo": "待填写",
@@ -208,7 +208,7 @@
     "lab.stateLive": "已上线",
     "lab.stateBuilding": "在做",
     "lab.stateIdea": "想法",
-    "lab.row1name": "Fly402.xyz 压测",
+    "lab.row1name": "Flyx402.xyz 压测",
     "lab.row1desc": "HTTP 402微支付网关并发压测，目标毫秒级零信任USDC结算，正在打极限QPS。",
     "lab.row2name": "Web5.blog 负载测试",
     "lab.row2desc": "智能体雇佣市场Bot Store高并发登录与MCP协议调度压测。",
@@ -299,7 +299,7 @@
     "main.eyebrow": "SOVEREIGN PROTOCOL · 2026",
     "main.slogan": "CODE IS LAW. ARCHITECTURE IS CHARACTER.",
     "main.identity": "Piaoshu — infrastructure architect of the AA2P avatar-to-avatar interaction network, builder of a four-in-one protocol matrix.",
-    "main.tagline": "Sovereign identity and resolution (answeb4.xyz), machine micropayment settlement (Fly402.xyz), a decentralized agent labor market (Web5.blog), and a low-frequency, risk-controlled quant system. One closed protocol loop, running in production, not a slide deck.",
+    "main.tagline": "Sovereign identity and resolution (answeb4.xyz), machine micropayment settlement (Flyx402.xyz), a decentralized agent labor market (Web5.blog), and a low-frequency, risk-controlled quant system. One closed protocol loop, running in production, not a slide deck.",
     "main.openWorks": "Open the protocol matrix",
     "main.openAbout": "About me",
     "main.openNow": "What I am doing now",
@@ -381,7 +381,7 @@
 "     Docker CoreDNS, anchoring a three-layer identity",
 "     of Prime, Eidolon, and Vessel.",
 "   - Machine micropayment and settlement layer",
-"     (Fly402.xyz): a censorship-resistant",
+"     (Flyx402.xyz): a censorship-resistant",
 "     micropayment gateway built on the HTTP 402",
 "     status code, settling USDC between AI agents",
 "     at millisecond speed with zero trust assumed.",
@@ -476,7 +476,7 @@
     "contact.lead": "A read-only information window: no forms, no chatbot. Happy to talk protocol vulnerabilities, machine payment arbitrage, fluid democracy, or the right char on grilled kidneys.",
     "contact.mail": "answeb4.xyz",
     "contact.x": "0xsoul.xyz",
-    "contact.tg": "Fly402.xyz",
+    "contact.tg": "Flyx402.xyz",
     "contact.wechat": "Web5.blog",
     "contact.archive": "Telegram",
     "contact.todo": "to fill in",
@@ -489,7 +489,7 @@
     "lab.stateLive": "LIVE",
     "lab.stateBuilding": "BUILDING",
     "lab.stateIdea": "IDEA",
-    "lab.row1name": "Fly402.xyz load test",
+    "lab.row1name": "Flyx402.xyz load test",
     "lab.row1desc": "Concurrency load testing on the HTTP 402 micropayment gateway, pushing toward the limit QPS for millisecond-level zero-trust USDC settlement.",
     "lab.row2name": "Web5.blog stress test",
     "lab.row2desc": "High-concurrency silent login and MCP protocol scheduling stress test for the Bot Store agent labor market.",
