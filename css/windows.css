@@ -349,9 +349,24 @@
     repeating-linear-gradient(90deg, rgba(240, 230, 255, 0.08) 0 1px, transparent 1px 5px);
 }
 
+/* \u771f\u5b9e SVG \u63d2\u56fe\u5c01\u9762\uff1a\u4f18\u5148\u7ea7\u9ad8\u4e8e\u4e0a\u8ff0\u751f\u6210\u5f0f\u7eb9\u7406 art--1~6 */
+.art--cover {
+  background: linear-gradient(135deg, #150322, #0d0015 70%);
+}
+
+.art--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .works-card__chip {
   position: absolute;
-  top: 6px;
+
   left: 6px;
   padding: 2px 6px;
   background: var(--demo-badge-bg);
