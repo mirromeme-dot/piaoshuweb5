@@ -1,0 +1,384 @@
+/* =====================================================================
+   win9x.css — 可复用 Windows 95/98 经典组件
+   窗口外壳 / 标题栏 / 控制键 / 按钮 / 输入框 / 菜单栏 / 状态栏 / 图标
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   窗口外壳
+   --------------------------------------------------------------------- */
+.win9x-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  background: var(--win-gray);
+  padding: 3px;
+  border: var(--border-outline);
+  box-shadow: var(--bevel-window), var(--window-shadow);
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  z-index: var(--z-windows);
+  animation: win-appear var(--t-base) var(--ease-out-back) both;
+}
+
+@keyframes win-appear {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.win9x-window__inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--win-gray);
+  border: 1px solid var(--win-light);
+  border-right-color: var(--win-dark);
+  border-bottom-color: var(--win-dark);
+}
+
+.win9x-window.is-focused {
+  box-shadow: var(--bevel-window), var(--window-shadow), 0 0 0 1px rgba(139, 61, 255, 0.5);
+  z-index: calc(var(--z-windows) + 10);
+}
+
+.win9x-window.is-dragging {
+  box-shadow: var(--bevel-window), 10px 10px 0 rgba(0, 0, 0, 0.6);
+  cursor: grabbing;
+}
+
+.win9x-window.is-minimized,
+.win9x-window.is-closed,
+.win9x-window[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   标题栏
+   --------------------------------------------------------------------- */
+.win9x-window__titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--titlebar-h);
+  padding: 0 2px 0 3px;
+  background: linear-gradient(90deg, var(--titlebar-active-start) 0%, var(--titlebar-active-end) 100%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.win9x-window__titlebar--gradient {
+  background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-purple) 55%, var(--accent-cyan) 100%);
+}
+
+.win9x-window__titlebar:active {
+  cursor: grabbing;
+}
+
+.win9x-window:not(.is-focused) .win9x-window__titlebar {
+  background: linear-gradient(90deg, var(--titlebar-inactive-start) 0%, var(--titlebar-inactive-end) 100%);
+}
+
+.win9x-window__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.win9x-window__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.win9x-window__controls {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.win9x-window__btn {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 15px;
+  padding: 0;
+  background: var(--win-gray);
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  border: var(--border-outline);
+  box-shadow: var(--bevel-raised);
+  cursor: pointer;
+}
+
+.win9x-window__btn:hover {
+  background: var(--win-gray-light);
+}
+
+.win9x-window__btn:active {
+  box-shadow: var(--bevel-pressed);
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+.win9x-window__btn--min {
+  padding-bottom: 4px;
+  line-height: 0.8;
+}
+
+.win9x-window__btn--max.is-maximized {
+  box-shadow: var(--bevel-pressed);
+}
+
+.win9x-window__btn--close:hover {
+  background: #f04444;
+  color: var(--win-light);
+}
+
+/* ---------------------------------------------------------------------
+   内容区
+   --------------------------------------------------------------------- */
+.win9x-window__content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--win-gray);
+  border-top: 1px solid var(--win-dark);
+  overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------------
+   按钮
+   --------------------------------------------------------------------- */
+.win9x-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 26px;
+  padding: 3px 12px;
+  background: var(--win-gray);
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  border: var(--border-outline);
+  box-shadow: var(--bevel-raised);
+  cursor: pointer;
+  transition: box-shadow var(--t-fast) ease, background var(--t-fast) ease;
+}
+
+.win9x-button:hover {
+  background: var(--win-gray-light);
+}
+
+.win9x-button:active,
+.win9x-button.is-active {
+  box-shadow: var(--bevel-pressed);
+  padding-top: 4px;
+  padding-bottom: 2px;
+}
+
+.win9x-button:disabled {
+  color: var(--win-dark);
+  text-shadow: 1px 1px 0 var(--win-light);
+  cursor: default;
+}
+
+/* 主按钮：紫色渐变，保留 Win9x 立体感 */
+.win9x-button--primary {
+  background: linear-gradient(180deg, var(--accent-purple) 0%, #5c1fb5 100%);
+  color: var(--text-light);
+  border-color: var(--text-dark);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.win9x-button--primary:hover {
+  background: linear-gradient(180deg, #9c57ff 0%, #6a2ac9 100%);
+}
+
+/* ---------------------------------------------------------------------
+   输入框 / 下拉
+   --------------------------------------------------------------------- */
+.win9x-input,
+.win9x-select {
+  min-height: 24px;
+  padding: 3px 6px;
+  background: var(--win-light);
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: var(--border-outline);
+  box-shadow: var(--bevel-inset);
+  border-radius: 0;
+}
+
+.win9x-input[readonly] {
+  background: var(--win-gray-light);
+}
+
+/* ---------------------------------------------------------------------
+   菜单栏
+   --------------------------------------------------------------------- */
+.menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 1px 2px 2px;
+  background: var(--win-gray);
+  border-bottom: 1px solid var(--win-dark);
+}
+
+.menubar__item {
+  padding: 2px 8px;
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.menubar__item:hover {
+  background: var(--select-blue);
+  color: var(--win-light);
+}
+
+/* ---------------------------------------------------------------------
+   状态栏
+   --------------------------------------------------------------------- */
+.win9x-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: 2px 6px;
+  background: var(--win-gray);
+  border-top: 1px solid var(--win-light);
+  color: var(--text-dark);
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.win9x-status-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+}
+
+.win9x-status-bar__item--right {
+  margin-left: auto;
+}
+
+.win9x-status-bar__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--led-on);
+  box-shadow: 0 0 6px rgba(69, 255, 138, 0.8);
+  animation: led-pulse 2.6s steps(2, end) infinite;
+}
+
+@keyframes led-pulse {
+  0%, 70% { opacity: 1; }
+  71%, 100% { opacity: 0.35; }
+}
+
+/* ---------------------------------------------------------------------
+   像素图标
+   --------------------------------------------------------------------- */
+.pixel-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.pixel-icon--16 { width: 16px; height: 16px; }
+.pixel-icon--24 { width: 24px; height: 24px; }
+.pixel-icon--32 { width: 32px; height: 32px; }
+
+/* ---------------------------------------------------------------------
+   DEMO / 占位徽章（识别「样本数据」的唯一标记）
+   --------------------------------------------------------------------- */
+.demo-badge,
+.demo-flag {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--demo-badge-border);
+  border-radius: 0;
+  background: var(--demo-badge-bg);
+  color: var(--demo-badge-fg);
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.demo-flag {
+  align-self: flex-start;
+  margin-top: 1px;
+}
+
+.demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.demo-chip__tag {
+  color: var(--demo-badge-fg);
+  font-weight: 700;
+  font-family: var(--font-pixel-ui);
+}
+
+.demo-chip__sep {
+  display: inline-block;
+  width: 1px;
+  align-self: stretch;
+  min-height: 11px;
+  background: var(--win-dark);
+}
+
+.demo-chip__desc {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--demo-badge-fg);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------
+   滚动条（Webkit / Firefox）
+   --------------------------------------------------------------------- */
+.win9x-window__content::-webkit-scrollbar,
+.works-grid::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.win9x-window__content::-webkit-scrollbar-track,
+.works-grid::-webkit-scrollbar-track {
+  background: #d8d8d8;
+}
+
+.win9x-window__content::-webkit-scrollbar-thumb,
+.works-grid::-webkit-scrollbar-thumb {
+  background: var(--win-gray);
+  border: 1px solid var(--text-dark);
+  box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-light);
+}
