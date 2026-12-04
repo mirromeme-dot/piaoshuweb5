@@ -320,6 +320,7 @@
 .taskbar__tray-icon {
   font-size: 11px;
   opacity: 0.75;
+  animation: icon-breathe 2.8s ease-in-out infinite;
 }
 
 .taskbar__clock {
@@ -512,7 +513,7 @@
   width: 48px;
   height: 48px;
   filter: drop-shadow(0 0 12px rgba(139, 61, 255, 0.8));
-  animation: boot-float 2.4s steps(3, end) infinite;
+  animation: boot-float 2.4s steps(3, end) infinite, icon-breathe 2.8s ease-in-out infinite;
 }
 
 @keyframes boot-float {

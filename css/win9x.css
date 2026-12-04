@@ -303,6 +303,13 @@
   height: 16px;
   flex-shrink: 0;
   image-rendering: pixelated;
+  animation: icon-breathe 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.82; transform: scale(1.06); }
 }
 
 .pixel-icon--16 { width: 16px; height: 16px; }
