@@ -195,8 +195,8 @@ window.PIAOSHU_DATA.timeline = {
     {
       "year": "2026",
       "role": {
-        "zh": "Fly402.xyz · HTTP 402机器微支付清算网关",
-        "en": "Fly402.xyz · HTTP 402 Machine Micropayment Settlement Gateway"
+        "zh": "Flyx402.xyz · HTTP 402机器微支付清算网关",
+        "en": "Flyx402.xyz · HTTP 402 Machine Micropayment Settlement Gateway"
       },
       "kind": {
         "zh": "协议设计",

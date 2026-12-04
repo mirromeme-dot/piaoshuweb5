@@ -21,8 +21,8 @@ window.PIAOSHU_DATA.now = {
       "en": "China · Remote · Sovereign node resident"
     },
     "focus": {
-      "zh": "Fly402.xyz 微支付清算层压力测试",
-      "en": "Fly402.xyz micropayment settlement layer stress testing"
+      "zh": "Flyx402.xyz 微支付清算层压力测试",
+      "en": "Flyx402.xyz micropayment settlement layer stress testing"
     },
     "learning": {
       "zh": "Arc 链智能合约形式化验证、PoRC 共识数学证明",

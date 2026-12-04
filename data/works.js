@@ -95,8 +95,8 @@ window.PIAOSHU_DATA.works = {
       "cat": "protocol",
       "year": "2026",
       "title": {
-        "zh": "Fly402.xyz 机器微支付清算网关",
-        "en": "Fly402.xyz Machine Micropayment Settlement Gateway"
+        "zh": "Flyx402.xyz 机器微支付清算网关",
+        "en": "Flyx402.xyz Machine Micropayment Settlement Gateway"
       },
       "role": {
         "zh": "协议架构设计",
@@ -295,8 +295,8 @@ window.PIAOSHU_DATA.works = {
         "en": "Research phase"
       },
       "summary": {
-        "zh": "为数字分身之间的点对点协作设计的底层通信架构:每个分身既是服务请求方也是服务提供方,身份校验复用主权身份解析协议,结算走 Fly402 的 402 支付通道,整体形成一个不依赖中心平台撮合的分身对等网络。",
-        "en": "A peer-to-peer communication architecture designed for interactions among digital Eidolons: every Eidolon acts as both requester and provider, identity checks reuse the sovereign identity resolution protocol, and settlement runs through the Fly402 402 payment channel, together forming an Eidolon peer network that needs no central platform to match counterparties."
+        "zh": "为数字分身之间的点对点协作设计的底层通信架构:每个分身既是服务请求方也是服务提供方,身份校验复用主权身份解析协议,结算走 Flyx402 的 402 支付通道,整体形成一个不依赖中心平台撮合的分身对等网络。",
+        "en": "A peer-to-peer communication architecture designed for interactions among digital Eidolons: every Eidolon acts as both requester and provider, identity checks reuse the sovereign identity resolution protocol, and settlement runs through the Flyx402 402 payment channel, together forming an Eidolon peer network that needs no central platform to match counterparties."
       },
       "highlight": {
         "zh": "分身之间不需要中介,它们只需要一份能互相验证的身份。",
