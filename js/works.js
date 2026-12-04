@@ -46,6 +46,10 @@
   }
 
   function artHtml(work, cls) {
+    if (work.cover) {
+      return '<div class="' + cls + ' art--cover">' +
+        '<img src="' + U.esc(work.cover) + '" alt="" loading="lazy" draggable="false"></div>';
+    }
     return '<div class="' + cls + ' art--' + (work.art || 1) + '">' +
       U.icon(work.icon || 'image') + '</div>';
   }
