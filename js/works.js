@@ -222,7 +222,9 @@
     if (titleEl) titleEl.textContent = 'Preview.exe — ' + pick(w.title);
 
     box.innerHTML =
-      '<div class="preview-frame art--' + (w.art || 1) + '">' + U.icon(w.icon || 'image') + '</div>' +
+      (w.cover
+        ? '<div class="preview-frame art--cover"><img src="' + U.esc(w.cover) + '" alt="" draggable="false"></div>'
+        : '<div class="preview-frame art--' + (w.art || 1) + '">' + U.icon(w.icon || 'image') + '</div>') +
       '<p class="preview-caption"></p>' +
       '<p class="preview-caption" style="color:#b9a9d4">' + U.esc(T('preview.hint')) + '</p>';
     box.querySelector('.preview-caption').textContent = caption;
