@@ -1,1 +1,227 @@
-IyBwaWFvc2h1IOahjOmdouermSDCtyDlrozlloTlu7rorq7kuaYKCj4g5a+56LGh77yaYGRyaWZ0d2Fsa2VyLnh5emDvvIjku6PnoIHlupMgYG1pcnJvbWVtZS1kb3QvcGlhb3NodXdlYjVg77yM5pys5ZywIGBwaWFvc2h1X3YzL2DvvIkKPiDlj4LnhafvvJpgbWlycm9tZW1lLWRvdC9waWFvc2h1LnNvdWxg77yI5ZCM5rqQ5qih5p2/77yMZG9nd2lmam9iIOW8j+ahjOmdoiArIOi/t+WboOW4geWPmeS6i++8iQo+IOaXpeacn++8mjIwMjYtMTItMDnjgIDnirbmgIHvvJrlvoXor4TlrqEg4oaSIOivhOWuoemAmui/h+WQjuaMiemYtuauteWunuaWvQoKLS0tCgojIyAwLiDkuIDlj6Xor53nu5PorroKCuacrOermeeahCoq6KeG6KeJ5LiO5Lqk5LqS5bqV5a2Q5bey57uP5oiQ56uLKirvvIjnqpflj6PnrqHnkIbjgIHmt7Hpk77jgIHlj4zor63jgIHmlbDmja7pqbHliqjjgIHlvIDmnLroh6rmo4Dpg73lnKjvvInvvIznnJ/mraPmi5blkI7ohb/nmoTkuI3mmK/orr7orqHvvIzogIzmmK/kuInku7bkuovvvJoKCjEuICoq5pS25bC+5rKh5YGa5a6MKirigJTigJTmqKHmnb/ohJrmiYvmnrbmlofmoYjov5jnlZnlnKjpobXpnaLkuIrvvIzniYjmnKzlj7fkuInlpITlr7nkuI3kuIrvvIzoi7HmlofmqKHlvI/kuIvoj5zljZXov5jmmK/kuK3mlofvvJsKMi4gKirlj5HluIPpnaLnvLrlpLEqKuKAlOKAlOayoeaciSBjYW5vbmljYWwgLyDliIbkuqvlm74gLyBzaXRlbWFwIC8gNDA077yM56uZ54K55Zyo5pCc57Si5byV5pOO5ZKM56S+5Lqk5bmz5Y+w5LiK5pivIuS4jeWPr+ingSLnmoTvvJsKMy4gKirlt6XnqIvmiqTmoI/nvLrlpLEqKuKAlOKAlOayoeacieagoemqjOiEmuacrOOAgeayoeaciSBSRUFETUXvvIzku7vkvZXkuIDmrKHmlLnliqjpg73lj6rog73pnaDogonnnLzpqozmlLbjgIIKCui/meS4ieS7tumDveS4jea2ieWPiuaOqOe/u+iuvuiuoe+8jOWxnuS6jiLooaXpvZAi77yM5Y+v5Lul5Zyo5LiA5Yiw5Lik5qyh5o+Q5Lqk5YaF6Kej5Yaz44CCCgotLS0KCiMjIDEuIOeOsOeKtuebmOeCue+8iOWPr+aguOWvueeahOS6i+Wunu+8iQoKfCDpobkgfCDmlbDlgLwgfCDor7TmmI4gfAp8LS0tfC0tLXwtLS18Cnwg56qX5Y+j5pWwIHwgMTAgfCBtYWluIC8gd29ya3MgLyBkZXRhaWwgLyBwcmV2aWV3IC8gdGltZWxpbmUgLyBub3cgLyBhYm91dCAvIGNvbnRhY3QgLyBsYWIgLyBoZWxwIHwKfCDpnZnmgIHkvZPnp68gfCDiiYgzMjggS0IgfCBpbmRleC5odG1sIDgwIEtC77yI5ZCrIDM1IEtCIOWGheiBlCBTVkcgc3ByaXRl77yJ44CBQ1NTIDcyIEtC44CBSlMgMTA1IEtC44CBZGF0YSAyNSBLQuOAgeS9nOWTgeWwgemdoiAyOCBLQu+8m+S4jeWQq+Wtl+S9kyB8Cnwg5YOP57Sg5Zu+5qCHIHwgMTMg5LiqIGA8c3ltYm9sPmAgfCDlhoXogZQgc3ByaXRl77yM6ZqPIEhUTUwg5LiA5qyh5Yqg6L2977yM5peg6aKd5aSW6K+35rGCIHwKfCDor43lhbggfCAxNjUg6ZSuIMOXIHpoL2VuIHwg6ZSu5L2N5a6M5YWo5a+556ew77yM6Iux5paH6K+N5YW45peg5Lit5paH5q6L55WZ77yI5bey5qCh6aqM77yJIHwKfCDkvZzlk4HmlbDmja4gfCA4IOadoSB8IGBkYXRhL3dvcmtzLmpzYO+8jGBkYXRhLXN0YXRgIOiHquWKqOWQjOatpSB8Cnwg5Lqk5LqSIHwg5ouW5ou9IC8g5pyA5bCP5YyWIC8g5pyA5aSn5YyWIC8g57qn6IGUIC8gQWx0K1RhYiAvIGAvYCDmkJzntKIgLyBFc2MgLyDmt7Hpk74gYCN3aW5kb3cteGAgfCDlnYflnKggfAp8IOmDqOe9siB8IEdpdEh1YiBQYWdlc++8iGxlZ2FjeSBidWlsZO+8iSsgQ05BTUUgfCBwdXNoIG1haW4g5Y2z5Y+R5biD77yM5peg5p6E5bu65q2l6aqkIHwKCioq5LiOIHBpYW9zaHUuc291bCDnmoTlhbPns7sqKu+8muWQjOa6kOaooeadv+WIhuWPieOAgnNvdWwg6LWwIui/t+WboOW4gSArIOaJk+W3peeLlyLlj5nkuovvvIzmnKznq5notbAi5Liq5Lq65ZOB54mMICsg5Y2P6K6u55+p6Zi1IuWPmeS6i++8jOinhuinieivreiogO+8iOe0q+mck+iZuSArIFdpbjl4ICsg5YOP57Sg77yJ5LiA6Ie044CCc291bCDpgqPovrnlpJrlh7rmnaXnmoTkuJzopb/vvIzmraPmmK/mnKznq5nlj6/ku6XlgJ/nmoTjgIIKCi0tLQoKIyMgMi4g5a+554WnIHBpYW9zaHUuc291bO+8muW3rui3neihqAoKfCBzb3VsIOmHjOeahOWBmuazlSB8IOacrOermeeOsOeKtiB8IOS8muaJk+aetueahOeCuSB8IOe7k+iuuiB8CnwtLS18LS0tfC0tLXwtLS18CnwgYGRhdGEvKi5qc29uYCArIGBmZXRjaGDvvIzlm5vnuqfpmY3nuqfvvIhSUEMg4oaSIOi/nOeoiyDihpIgSlNPTiDihpIgSFRNTCDlt7LmnInlhoXlrrnvvIkgfCBgZGF0YS8qLmpzYCDmjIIgYHdpbmRvdy5QSUFPU0hVX0RBVEFgIHwg55SoIEpTIOaYr+S4uuS6hiBgZmlsZTovL2Ag5Y+M5Ye76IO95byA77yM5o2i5oiQIEpTT04g5bCx5Lii5LqG6L+Z5LiA54K577yb5L2GIEpTT04g5omN6IO96KKr5bel5YW35qCh6aqM44CB6KKr6Z2e56iL5bqP5ZGY57yW6L6RIHwgKirkuI3mjaLmoLzlvI/vvIzooaXmoKHpqowqKu+8muS/neeVmSBKU++8jOWPpuWGmeiEmuacrOaKiiBgZGF0YS8qLmpzYCDovazlh7rkuIDku70gYC5qc29uYCDkvpvmoKHpqozkuI7lpJbpg6jmtojotLnvvIhQMu+8iSB8Cnwg6K+N5YW45aSW572uIGBkYXRhL2kxOG4uKi5qc29uYCB8IOivjeWFuOWGheiBlOWcqCBganMvaTE4bi5qc2DvvIgzMCBLQu+8iSB8IOWGheiBlOecgeS4gOasoeivt+axguOAgeaXoCBDT1JTIOmjjumZqe+8jDE2NSDplK7nmoTkvZPph4/kuZ/msqHliLDpnIDopoHmi4bnmoTnqIvluqYgfCAqKuS/neaMgeWGheiBlCoq77yM5L2G5oqKIumUruWvueensCLlhpnov5vmoKHpqozohJrmnKwgfAp8IGBTdGF0dXMuZXhlYCDkuIPpnaLmnb/vvIjnvZHnu5wv5YC854+tL+W3pei1hC/ku6PluIEv5oyB5biBL+i3r+e6v+Wbvi/ml6Xlv5fvvIkgfCBgTm93LmV4ZWAg5LqU6Z2i5p2/77yI54q25oCBL+S9jee9ri/lnKjlgZov5Zyo56CUL+S4i+S4gOS7ti/moaPmnJ8gKyDlkajmipXlhaXvvIkgfCDmnKznq5nmmK/kvZzlk4Hpm4bkuI3mmK/ku6PluIHnq5nvvIzpk77kuIrpnaLmnb/msqHmnInmhI/kuYkgfCAqKuS4jeWKoCoq77yM5L2G5oqKIE5vdyDnmoQi5omL5Yqo5pu05pawIuWBmuaIkOWPr+aEn+efpe+8iOingSBQMS0077yJIHwKfCBgUGF5cm9sbC54bHNgIOWPr+aOkuW6j+OAgeWQiOiuoeOAgeepuuWAvOayieW6lSB8IGBUaW1lbGluZS54bHNgIOihqOagvCB8IOacrOermeaXtumXtOe6v+S4jemcgOimgeaOkuW6jyB8ICoq5LiN5YqgKiogfAp8IGB0b29scy9ydW4tY2hlY2tzLnB5YCArIGBrYi10ZXN0Lmh0bWxgIOWbnuW9kuaWreiogCB8IOaXoCB8IOaXoOaehOW7uuOAgeaXoCBDSe+8jOaUueWKqOWPquiDveiCieecvOeciyB8ICoq56e75qSN57K+566A54mIKirvvIhQMS0177yJIHwKfCBgUkVBRE1FYCArIGBERVNJR05fU1BFQ2AgKyBgVEVDSF9TUEVDYCDkuInku73mlofmoaMgfCDml6AgfCDku5PlupPmmK/lhazlvIDnmoTvvIzliKvkurrvvIjlkozkuInkuKrmnIjlkI7nmoTkvaDvvInml6Dku47kuIvmiYsgfCAqKuihpeS4gOS7veWQiOW5tueJiCBSRUFETUUqKu+8iFAxLTbvvIkgfAp8IOa3semTviBgI3dpbmRvdy1wYXlyb2xsYCAvIGAjcGF5cm9sbGAgfCDlt7LmnIkgYCN3aW5kb3cteGAgLyBgI3hgIHwg5L2c5ZOB57qn5rex6ZO+57y65aSx77yM5YiG5Lqr5Y2V5Lu25L2c5ZOB5Y+q6IO957uZ6aaW6aG1IHwgKirliqAgYCN3b3JrLzxpZD5gKirvvIhQMi0z77yJIHwKfCDnhKbngrnnrqHnkIbvvJpgZm9jdXNXaW5kb3coKWAg5oqKIERPTSDnhKbngrnnp7vov5vnqpflj6MgKyBgZm9jdXNpbmAg5aeU5omYIHwg5Y+q5YiHIGBpcy1mb2N1c2VkYCDnsbvvvIzkuI3liqggRE9NIOeEpueCuSB8IOmUruebmOeUqOaIt+aMiSBUYWIg5Lya56m/5Yiw6IOM5ZCO55qE5qGM6Z2i5YWD57Sg77yM6K+75bGP6L2v5Lu25Lmf5LiN55+l6YGT56qX5Y+j5bey5YiH5o2iIHwgKirlv4XpobvooaUqKu+8iFAxLTHvvIkgfAp8IHRpY2tlciDlnKggYGRvY3VtZW50LmhpZGRlbmAg5pe25pqC5YGcIHwg5ZCO5Y+w5qCH562+6aG157un57ut6LeR77yIMyDmnaEgc2V0VGltZW91dCDpk77vvIzmnIDlr4YgOTAwIG1z77yJIHwg56yU6K6w5pysL+aJi+acuuS4iueZveiAl+eUtSB8ICoq6KGlKirvvIhQMS0z77yJIHwKfCDlg4/ntKDlm77moIfnlLHohJrmnKznlJ/miJDjgIHmnInmuIXljZXkuI7or63kuYnooaggfCDlhoXogZQgc3ByaXRl77yMMTMg5LiqIHN5bWJvbCDml6DmlofmoaMgfCDliqDlm77moIfml7bkuI3nn6XpgZPlkb3lkI3op4TojIPjgIHkuI3nn6XpgZPlk6rkuKroibLmmK/mj4/ovrkgfCAqKuihpeS4gOW8oOWbvuagh+a4heWNleihqCoq77yIUDItNu+8iSB8CgotLS0KCiMjIDMuIOmXrumimOa4heWNlQoKIyMjIFAwIMK3IOehrOS8pO+8iOiuv+WuouW9k+WcuuiDveeci+WHuiLmsqHlgZrlrowi77yJCgoqKlAwLTHjgIDogZTns7vnqpflj6PmupDnoIHph4znlZnnnYDlhpnnu5nnq5nplb/nmoTlpIfms6gqKgpgaW5kZXguaHRtbGAg55qEIGBjb250YWN0Lm5vdGVNYWlsYCAvIGBjb250YWN0Lm5vdGVTb2NpYWxgIOS4pOS4qiBgPHNwYW4+YCDph4zlhpnnmoTmmK/vvJoKCj4g44CM5oqK6L+Z6YeM5o2i5oiQ5L2g55qE6YKu566x77yM5oiW5Yig5o6J6L+Z5LiA6KGM44CC44CNCj4g44CM56S+5Lqk6LSm5Y+35ZCM55CG44CC44CNCgpKUyDmraPluLjml7blroPku6zooqvor43lhbjph4znmoTnqbrlrZfnrKbkuLLopobnm5bvvIwqKuiuv+Wuoueci+S4jeWIsCoq77yb5L2G6ISa5pys5aSx6LSl44CB6aaW5bin5riy5p+T44CB5oiW5pyJ5Lq65YWz5o6JIEpTIOaXtuWwseS8mumcsuWHuuadpeOAguWQjOaXtiBpMThuIOmUruWQjeS4juWGheWuuemUmeS9je+8mmBjb250YWN0Lm1haWxgIOaMh+WQkSBhbnN3ZWI044CBYGNvbnRhY3QueGAg5oyH5ZCRIDB4c291bOOAgWBjb250YWN0LnRnYCDmjIflkJEgRmx5eDQwMuOAgWBjb250YWN0LndlY2hhdGAg5oyH5ZCRIFdlYjUuYmxvZ+KAlOKAlOS4i+asoeaUueaWh+ahiOeahOS6uuS4gOWumuS8muaUuemUmeihjOOAggoKKipQMC0y44CA54mI5pys5Y+35LiJ5aSE5LiN5LiA6Ie0KioKYGluZGV4Lmh0bWw6MTM5YCDpu5jorqTmlofmoYggYHYxLjAuMGDjgIHor43lhbggYG1haW4udmVyc2lvbmAgPSBgdjQuMC41YOOAgeW8gOacuuaXpeW/lyBgUElBT1NIVSBCSU9TIHYxLjAuNGDjgIJKUyDmraPluLjml7bkvaDlj6rnnIvliLAgdjQuMC4177yM5LiA5pem6ISa5pys5aSx6LSl5oiW6aaW5bin5bCx6Zyy6aaF44CCCgoqKlAwLTPjgIDoi7HmlofmqKHlvI/mnIkgOSDlpITkuK3mlocqKgrlrp7mtYvvvIhgP2xhbmc9ZW5gIOS4i+aJq+aPj+acquaOpSBpMThuIOeahOS4reaWh+aWh+acrO+8ie+8mgoKfCDkvY3nva4gfCDmlofmnKwgfAp8LS0tfC0tLXwKfCBUaW1lbGluZSDoj5zljZXmoI8gfCDmlofku7YgLyDnvJbovpEgLyDop4blm74gLyDmj5LlhaUgLyDlt6XlhbcgLyDluK7liqkgfAp8IE5vdGVwYWQg6I+c5Y2V5qCPIHwg5paH5Lu2IC8g57yW6L6RIC8g5qC85byPIC8g5p+l55yLIC8g5biu5YqpIHwKfCDooajmoLwgY2FwdGlvbiB8IOWIm+S9nOS4juW3peS9nOiusOW9lSB8CnwgQ29udGFjdCDlm5vmnaHpk77mjqXor7TmmI4gfCDljrvkuK3lv4PljJbln5/lkI3op6PmnpDns7vnu58gLyDkuLvmnYPouqvku73lsYIgLyBIVFRQIDQwMuW+ruaUr+S7mOe9keWFsyAvIOWOu+S4reW/g+WMluaZuuiDveS9k+mbh+S9o+W4guWcuiB8Cgroj5zljZXmoI/mmK/pnZnmgIEgSFRNTO+8jOayoeaciSBgZGF0YS1pMThuYO+8jOWIh+ivreiogOaXtuS4jeWKqOOAggoKKipQMC0044CA5Y+R5biD6Z2i5Li66Zu2KioKYGNhbm9uaWNhbGDjgIFgb2c6aW1hZ2Vg44CBYG9nOnVybGDjgIFgdHdpdHRlcjpjYXJkYOOAgWByb2JvdHMudHh0YOOAgWBzaXRlbWFwLnhtbGDjgIFgNDA0Lmh0bWxgIOWFqOmDqOe8uuWkse+8iOWJjeS4pOmhueWcqOa6kOeggemHjOaYr+azqOmHiueKtuaAge+8jOWGmeedgCLkuIrnur/lkI7ooaUi4oCU4oCU5bey57uP5LiK57q/5LqG77yJ44CC5ZCO5p6c77ya5YiG5Lqr5Yiw5b6u5L+hL1gvVGVsZWdyYW0g5piv5LiA5byg57qv5paH5a2X5Y2h77yb5pCc57Si5byV5pOO5rKh5pyJ6KeE6IyDIFVSTO+8m+iuv+mXrumUmei3r+W+hOW+l+WIsCBHaXRIdWIg6buY6K6k55m96aG144CCCgoqKlAwLTXjgIBIMSDmmK8gIk1lLmV4ZSIqKgpgPGgxIGlkPSJtYWluLXRpdGxlIj5NZS5leGU8L2gxPmAg5piv56qX5Y+j5qCH6aKY5qCP77yM5ZOB54mM5ZCNIGBQSUFPU0hVLlNPVUxgIOWNtOaYryBgPGgyPmDjgILmkJzntKLlvJXmk47kuI7or7vlsY/ova/ku7bmi7/liLDnmoTpobXpnaLkuLvmoIfpopjmmK8iTWUuZXhlIuOAggoKKipQMC0244CA5rex6ZO+5omT5byA5ZCO77yM55uu5qCH56qX5Y+j6KKr5Li756qX5Y+j55uW5L2PKirvvIjmnKzmrKHlt7Lkv67vvIkKYCN3b3Jrc2Ag6L+Z57G75rex6ZO+5ZyoIDQyMCBtcyDml7bmiZPlvIDnm67moIfnqpflj6PvvIzkvYblvIDmnLrliqjnlLvnuqYgMS42NiBzIOe7k+adn+WQjiBgZmluaXNoKClgIOS8muaXoOadoeS7tiBgV00uZm9jdXMoJ21haW4nKWDvvIzmiorkuLvnqpflj6Pmj5DliLDmnIDliY3jgILnu5PmnpzvvJoqKuWIhuS6q+WHuuWOu+eahOa3semTvu+8jOaUtuS7tuS6uueci+WIsOeahOaYr+S4u+eql+WPo++8jOebruagh+eql+WPo+iiq+WOi+WcqOS4i+mdoioq4oCU4oCU5rex6ZO+562J5LqO55m95YGa44CCCgoqKlAwLTfjgIBERU1PIOWPo+W+hOmcgOimgeS9oOaLjeadvyoq77yI5LiN5bu66K6u5oiR5pu/5L2g5Yaz5a6a77yJCuS9nOWTgeeql+WPo+eahOW+veeroOWGmeedgOOAjOS7peS4i+S4uuWNoOS9jeekuuS+iyDCtyDmjaLmiJDnnJ/lrp7ljY/orq7mqKHlnZflj6rpnIDmlLkgZGF0YS93b3Jrcy5qc++8jOWIq+mXruaIkeimgeS4jeimgeWKoOS4quWKoOi9veWKqOeUu+OAje+8jOaXtumXtOe6v+WGmeedgOOAjOWFqOmDqOS4uuekuuS+i+ihjCDCtyDnvJbovpEgZGF0YS90aW1lbGluZS5qc+OAje+8jOivpuaDhemhteWGmeedgOOAjOekuuS+i+WGheWuuSDCtyDmm7/mjaIgZGF0YS93b3Jrcy5qc+OAjeOAggoK6L+Z6YeM5re35LqG5LiJ56eN5Lic6KW/77yaKiroh6rlmLLmopcqKu+8iCLliKvpl67miJHopoHkuI3opoHliqDovb3liqjnlLsi77yM5L+d55WZ77yJ44CBKirnu5nnq5nplb/nmoTmk43kvZzor7TmmI4qKu+8iCLmlLkgZGF0YS93b3Jrcy5qcyLvvIzlupTlvZPliKDmjonmiJbnp7vov5sgUkVBRE1F77yJ44CBKirlhoXlrrnlhY3otKPlo7DmmI4qKu+8iCLku6XkuIvkuLrljaDkvY3npLrkvosi77yJ44CCCgrnrKzkuInnp43mnIDopoHlkb3vvJrlpoLmnpzov5kgOCDmnaHlsLHmmK/kvaDnmoTnnJ/lrp7ljY/orq7vvIzpgqPlj6Ui5Y2g5L2N56S65L6LIuaYr+WcqOiHquW3seaLhuWPsO+8m+WmguaenOehruWunui/mOayoeWhq+ecn+WGheWuue+8jOmCo+mmlumhteeahCI4IOS4quWNj+iuriLlsLHmmK/lnKjlhYXmlbDjgILkuKTnp43mg4XlhrXnmoTlpITnkIbmlrnlvI/nm7jlj43vvIwqKumcgOimgeS9oOe7meS4gOS4quWPo+W+hCoq77yaCgotIEEuIOWGheWuueaYr+ecn+eahCDihpIg5Yig5o6JIuWNoOS9jeekuuS+iyLvvIzlj6rnlZnkuIDlj6Ui5Y2P6K6u57uG6IqC5Lul5ZCE6Ieq56uZ54K55Li65YeGIu+8mwotIEIuIOWGheWuuei/mOaYr+iNieeovyDihpIg5L+d55WZIERFTU/vvIzkvYbmiormlofmoYjmlLnmiJAi5pa95bel5LitIu+8jOW5tuaKiuaVsOmHj+S7jiI4IOS4quWNj+iuriLmlLnmiJAiOCDkuKrmqKHlnZfvvIjlnKjlu7rvvIki44CCCgrlnKjmsqHnoa7orqTliY3vvIzmiJHlj6rmuIXnkIbkuoblhbbkuK3nmoTmk43kvZzor7TmmI7pg6jliIbvvIzmsqHmnInliqjlhY3otKPlo7DmmI7jgIIKCiMjIyBQMSDCtyDnu5PmnoTmgKfvvIjlvbHlk43lj6/kv6HluqbkuI7nu7TmiqTmiJDmnKzvvIkKCioqUDEtMeOAgOeql+WPo+aJk+W8gOS4jeaOpeeuoeeEpueCuSoqCmBqcy93aW5kb3dzLmpzOjkxYCDnmoQgYG9wZW4oKWAg5Y+q5Yqg57G744CB5pS5IHotaW5kZXjvvIzkuI0gYGZvY3VzKClgIOiKgueCue+8m+eql+WPo+S5n+ayoeaciSBgdGFiaW5kZXg9Ii0xImDjgILplK7nm5jnlKjmiLfngrnlvIDnqpflj6PlkI7vvIxUYWIg54Sm54K55LuN5Zyo5L6n5qCP5Zu+5qCH5LiK44CCCgoqKlAxLTLjgIDku7vliqHmoI/mjInpkq7nvLrnirbmgIHor63kuYkqKgpganMvdGFza2Jhci5qczozM2Ag5Y+q5YqgIGAuaXMtYWN0aXZlYCDnsbvvvIzmsqHmnIkgYGFyaWEtcHJlc3NlZGAgLyBgYXJpYS1jdXJyZW50YOOAguivu+Wxj+i9r+S7tuivu+S4jeWHuiLlk6rkuKrnqpflj6PmmK/lvZPliY3nqpflj6Mi44CCCgoqKlAxLTPjgIB0aWNrZXIg5ZCO5Y+w5LiN5YGcKioKYGpzL3RpY2tlci5qczo5MGAg55SoIGBzZXRUaW1lb3V0YCDoh6rlvqrnjq/vvIzkuInmnaHpk77mnIDlr4YgOTAwIG1z77yM6aG16Z2i5YiH5Yiw5ZCO5Y+w5LuN5Zyo6LeR44CCCgoqKlAxLTTjgIBOb3cg55qEIuaJi+WKqOabtOaWsCLkuI3lj6/mhJ/nn6UqKgpgZGF0YS9ub3cuanNgIOeahCBgbWV0YS51cGRhdGVkYCDmmK8gMjAyNi0xMi0wNO+8jOmhtemdouS4iuS7pSLmnIDlkI7mm7TmlrAgMjAyNi0xMi0wNCLlkYjnjrDjgILku4rlpKnmmK8gMTItMDnjgIJgbm93YCDnsbvpobXpnaLnmoTlhajpg6jkv6HnlKjpg73lu7rnq4vlnKgi5paw6bKcIuS4iu+8jOS4gOaXpuivu+iAheWPkeeOsOaYr+S6lOWkqeWJjeeahO+8jOi/meS4queql+WPo+WwseWkseWOu+aEj+S5ieOAguW7uuiuru+8mui2hei/hyAxNCDlpKnoh6rliqjpmY3nuqfkuLoi5qGj5qGI5b+r54WnIuagt+W8j++8iOeBsOWMliArIOaPkOekuu+8ie+8jOW5tuWcqCBSRUFETUUg6YeM5YaZ5q27Iuavj+WRqOS4gOabtOaWsCLjgIIKCioqUDEtNeOAgOayoeacieagoemqjOiEmuacrCoqCueOsOWcqOeahOmqjOaUtuaWueW8j+aYryLmiZPlvIDnnIvnnIsi44CC6Iez5bCR6ZyA6KaB5Zub5p2h6Ieq5Yqo5qOA5p+l77yaSlMg6K+t5rOV44CBSlNPTi/mlbDmja7lr7nosaHlj6/op6PmnpDjgIFpMThuIOmUriB6aC9lbiDlr7nnp7DjgIFKUyDmlq3ngrnluLjph4/vvIg3NjjvvInkuI4gQ1NTIOaWreeCueS4gOiHtOOAggoKKipQMS0244CA5rKh5pyJIFJFQURNRSoqCuWFrOW8gOS7k+W6k+mmlumhteaYr+epuueahOOAguiHs+WwkeimgeWGmea4he+8mui/meaYr+S7gOS5iOOAgeaAjuS5iOacrOWcsOi3keOAgeWGheWuueaUueWTquS4quaWh+S7tuOAgeaAjuS5iOWPkeW4g+OAggoKKipQMS0344CA57yT5a2Y54mI5pys5Y+35LiN57uf5LiAKioK5Y+q5pyJIDQg5Liq5paH5Lu25bimIGA/dj1g77yM5YC86L+Y5piv5Lik5Liq77yIYDIwMjYxMjA5YCDkuI4gYDIwMjYxMjA5ZGDvvInjgILmlLnkuIDmrKEgQ1NTIOimgeaJi+WKqOiusOW+l+WKoOeJiOacrO+8jOi/n+aXqea8j+OAggoKKipQMS0444CA5YOP57Sg5a2X5L2T5L6d6LWWIEdvb2dsZSBGb250cyoqCmBQcmVzcyBTdGFydCAyUGAgKyBgVlQzMjNgIOi1sCBHb29nbGUgQ0RO44CC6L+Z5Lik5Liq5a2X5L2T5piv5pys56uZ6KeG6KeJ55qE5ZG95qC55a2Q77yM5LiA5pemIENETiDkuI3lj6/ovr7vvIjlm73lhoXnvZHnu5zluLjop4HvvInvvIzmoIfpopjkvJrpgIDlm57nrYnlrr3lrZfkvZPvvIzmlbTlpZciMTk5OCDlubQi55qE5bm76KeJ5b2T5Zy656C05Yqf44CC5bu66K6u6Ieq5omY566hIHdvZmYy77yI5Lik5peP5ZCI6K6h57qmIDQw4oCTNjAgS0LvvIzlj6/lrZDpm4bljJbliLDmi4nkuIHln7rmnKzljLrvvInjgIIKCiMjIyBQMiDCtyDmiZPno6jvvIjkvZPpqozkuI7lt6XnqIvvvIkKCioqUDItMeOAgOmmluWxj+WPs+S+pyBoZXJvIOWNoeaYr+mhtemdouS4iuacgOW8seeahOS4gOWdlyoqCjE5MCBweCDlrr3jgIE5NiBweCDnmoTnpajlm77moIflsYXkuK3jgIHkuKTooYzor7TmmI7mloflrZfjgILlroPljaDkuobpppblsY8gMS80IOeahOaoquWQkeepuumXtOWNtOayoeaJv+i9veS/oeaBr+OAguS4ieS4quaWueWQkeS7u+mAie+8mgotIOaNouaIkCLns7vnu5/kv6Hmga/ljaEi77yI54mI5pysIC8g5qCIIC8g6L+Q6KGM5pe26ZW/IC8g5Y2P6K6u55+p6Zi15Zub5p6a5bCP5Zu+5qCH77yJ77ybCi0g5o2i5oiQ55yf5q2j55qEIDMyw5czMiDlg4/ntKDogpblg4/mlL7lpKfliLAgMTkyIHB477yIc291bCDnmoQgYHBpYW9zaHUtaGVyby5wbmdgIOWwseaYr+i/meS4quinhOagvO+8ie+8mwotIOe8qeWIsCAxMjAgcHjvvIzmiormqKrlkJHnqbrpl7Tov5jnu5nmraPmlofjgIIKCioqUDItMuOAgOmmluWxj+WvhuW6puWBj+mrmCoqCjcyMCBweCDlrr3nmoTkuLvnqpflj6Pph4zloZ7kuobvvJrnirbmgIHmnaEgKyDmlbDmja7mnaEgKyBleWVicm93ICsg5qCH6aKYICsgc2xvZ2FuIOWdlyArIDQg6KGM5q616JC9ICsgNCDkuKrmjInpkq4gKyA0IOagvOe7n+iuoSArIOiEmuazqOOAguWcqCA2MDAgcHgg6auY55qE56qX5Y+j6YeM5b+F54S25Ye6546w5rua5Yqo5p2h77yM6ICMIua7muWKqOadoSLov5nku7bkuovmnKzouqvlsLHlkowi5qGM6Z2iIumakOWWu+ebuOWGsuOAguW7uuiuru+8mnRhZ2xpbmUg5pS25YiwIDIg6KGMICsgIuWxleW8gCLvvIzmiJbmlbTmrrXnp7vliLAgQWJvdXTjgIIKCioqUDItM+OAgOS9nOWTgeayoeacieeLrOeriyBVUkwqKgpMYWIg6YeM5oqKIuS9nOWTgea3semTviLliJfkuLoi5oOz5rOVIu+8jOS9hueql+WPo+e6p+a3semTvuWFtuWunuW3sue7j+WBmuS6huOAgue8uueahOaYryBgI3dvcmsvPGlkPmDigJTigJTliIbkuqvljZXkuKrljY/orq7mqKHlnZfml7blj6rog73nu5npppbpobXjgIIKCioqUDItNOOAgOaQnOe0ouWPquWMuemFjeeql+WPo+agh+mimCoqCmBqcy90YXNrYmFyLmpzOjk4YCDlj6rmr5Tlr7noj5zljZXpobnmlofmnKzjgILlu7rorq7lkIzml7bljLnphY3kvZzlk4HlkI3kuI7moIfnrb7vvIxgL2Ag55u05o6l6Lez5Yiw5a+55bqU5L2c5ZOB44CCCgoqKlAyLTXjgIA0MDQg6aG1KioKR2l0SHViIFBhZ2VzIOm7mOiupCA0MDQg5piv55m95bqV6buR5a2X77yM5ZKM5pys56uZ5rCU6LSo5a6M5YWo5pat6KOC44CC5YGa5LiA5Liq6JOd5bGP6aOO5qC8IGA0MDQuaHRtbGDvvIjmiJDmnKzmnoHkvY7vvIzmlLbnm4rmmK8i6L+e5Ye66ZSZ6YO95piv6K6+6K6h55qE5LiA6YOo5YiGIu+8ieOAggoKKipQMi0244CA5Zu+5qCH5riF5Y2V57y65paH5qGjKioKMTMg5LiqIHN5bWJvbCDmsqHmnInlkb3lkI3op4TojIPkuI7or63kuYnooajjgIJzb3VsIOeahCBgREVTSUdOX1NQRUNgIOacieWujOaVtOihqOagvO+8jOacrOermeW6lOihpeS4gOW8oOWQjOagt+eykuW6pueahOOAggoKKipQMi0344CA5paH5qGI5Y+j5b6E5ryC56e7KioKYG1haW4uc3RhdHVzYCDmmK8i5Zyo57q/IMK3IOS4u+adg+WNj+iuruaehOW7uuS4rSLvvIxgbm93LnN0YXRlLnN0YXR1c2Ag5pivIuWcqOe6vyDCtyDljY/orq7ov63ku6PkuK0i77ybYG1haW4uc3RhdFdvcmtzYCDmoIfnrb7lj6si5Y2P6K6uIu+8jOS9hiA4IOadoemHjOaciSAzIOadoeaYr+eQhuiuuuWGmeS9nOOAguWQjOS4gOS7tuS6i+S4pOS4quivtOazle+8jOivu+iAheS8muaAgOeWkeaVsOaNruaYr+e8lueahOOAggoKLS0tCgojIyA0LiDliIbpmLbmrrXmlrnmoYgKCiMjIyDpmLbmrrUgQSDCtyDmlLblsL7kuI7lj5HluIPpnaLvvIhQMO+8jOacrOasoeW3suWunuaWve+8iQoKfCAjIHwg5Yqo5L2cIHwg5pS55Yqo5paH5Lu2IHwg54q25oCBIHwKfC0tLXwtLS18LS0tfC0tLXwKfCBBMSB8IOiBlOezu+eql+WPo+WOu+aOieermemVv+Wkh+azqO+8jOmUruWQjeivreS5ieWMlu+8iGBjb250YWN0LmRlc2NBbnN3ZWI0YCDnrYnvvInvvIzkuK3oi7HlkIzmraUgfCBgaW5kZXguaHRtbGDjgIFganMvaTE4bi5qc2AgfCDinIUgfAp8IEEyIHwg54mI5pys5Y+357uf5LiA5Li6IGB2NC4wLjVg77yI5ZCr5byA5py65pel5b+X77yJIHwgYGluZGV4Lmh0bWxg44CBYGpzL2FwcC5qc2AgfCDinIUgfAp8IEEzIHwg6I+c5Y2V5qCPIC8gY2FwdGlvbiAvIOiBlOezu+mTvuaOpeivtOaYjuaOpeWFpSBpMThu77yI5paw5aKeIDEyIOS4quivjeadoe+8jHpoL2VuIOWQhCAxNzIg6ZSu77yJIHwgYGluZGV4Lmh0bWxg44CBYGpzL2kxOG4uanNgIHwg4pyFIHwKfCBBNCB8IOihpSBgY2Fub25pY2FsYOOAgWBvZzp1cmxg44CBYG9nOmltYWdlYO+8iDEyMDDDlzYzMO+8ieOAgWBvZzpsb2NhbGVg44CBYHR3aXR0ZXI6Y2FyZGDjgIFgcm9ib3RzLnR4dGDjgIFgc2l0ZW1hcC54bWxg44CBYDQwNC5odG1sYCB8IGBpbmRleC5odG1sYOOAgWBhc3NldHMvb2cucG5nYOOAgWBhc3NldHMvb2ctc291cmNlLmh0bWxg44CBYHJvYm90cy50eHRg44CBYHNpdGVtYXAueG1sYOOAgWA0MDQuaHRtbGAgfCDinIUgfAp8IEE1IHwgSDEg6K6p57uZ5ZOB54mM5ZCN77yM56qX5Y+j5qCH6aKY6ZmN5Li6IGgyIHwgYGluZGV4Lmh0bWxgIHwg4pyFIHwKfCBBNiB8IOS/ruWkjea3semTvuiiq+S4u+eql+WPo+ebluS9jyB8IGBqcy9hcHAuanNgIHwg4pyFIHwKfCBBNyB8IERFTU8g5Y+j5b6E77yIUDAtN++8iSB8IOKAlCB8IOKPsyDlvoXkvaDlhrPnrZYgfAoK6aqM5pS257uT5p6c77yaYD9sYW5nPWVuYCDkuIvmiavmj4/pnZ7mlbDmja7lhoXlrrnnmoTkuK3mlofmrovnlZkgPSAqKjAqKu+8m+aWh+ahoyBIMSDllK/kuIDkuJTkuLogYFBJQU9TSFUuU09VTGDvvJtgI3dvcmtzYCDmt7Hpk77miZPlvIDlkI4gV29ya3MuZm9sZGVyIOS9jeS6juacgOS4iuWxguS4lOWujOaVtOWPr+ingeOAggoK6aOO6Zmp77yaQTQg55qE5YiG5Lqr5Zu+6ZyA6KaB5LiA5bygIDEyMDDDlzYzMCDnmoTpnZnmgIHlm77vvIzoi6XmmoLnvLrliJnlhYjnlKjnjrDmnInlg4/ntKDlm77mlL7lpKfnlJ/miJDvvIzlkI7nu63lj6/mm7/mjaLjgIIKCiMjIyDpmLbmrrUgQiDCtyDlj6/ovr7mgKfkuI7lt6XnqIvmiqTmoI/vvIhQMe+8iQoKfCAjIHwg5Yqo5L2cIHwg6aqM5pS25qCH5YeGIHwKfC0tLXwtLS18LS0tfAp8IEIxIHwg56qX5Y+jIGB0YWJpbmRleD0iLTEiYO+8jGBvcGVuKClgIOenu+S6pOeEpueCue+8m2Bmb2N1c2luYCDlp5TmiZjlkIzmraXmtLvliqjnqpflj6MgfCDnuq/plK7nm5jvvJpUYWIg6L+b5L6n5qCPIOKGkiBFbnRlciDlvIDnqpcg4oaSIOeEpueCueWcqOeql+WPo+WGhSDihpIgRXNjIOWFs+mXrSDihpIg54Sm54K55Zue5Zu+5qCHIHwKfCBCMiB8IOS7u+WKoeagj+aMiemSruihpSBgYXJpYS1wcmVzc2VkYO+8m+acgOWwj+WMlueql+WPo+aMiemSruihpSBgYXJpYS1sYWJlbGAgfCDor7vlsY/og73or7vlh7oi5b2T5YmN56qX5Y+jIiB8CnwgQjMgfCB0aWNrZXIg5YqgIGB2aXNpYmlsaXR5Y2hhbmdlYCDmmoLlgZwv6KGl5binIHwg5YiH5ZCO5Y+wIDEwIHMg5ZCO5Zue5p2l77yM5pWw5a2X5LiN6Lez5Y+Y44CBQ1BVIOWNoOeUqOW9kumbtiB8CnwgQjQgfCDnu5/kuIDniYjmnKzluLjph4/vvIjmnoTlu7rml7bmibnph4/mm7/mjaIgYD92PWDvvIkgfCDmiYDmnIkgQ1NTL0pTIOW8leeUqOeJiOacrOS4gOiHtCB8CnwgQjUgfCDlg4/ntKDlrZfkvZPoh6rmiZjnrqEgKyDmnKzlnLDlm57pgIAgfCDmlq3nvZHmiZPlvIDku43kuLrlg4/ntKDlrZfkvZMgfAp8IEI2IHwgYHRvb2xzL2NoZWNrLnB5YO+8mkpTIOivreazlSAvIOaVsOaNruWPr+ino+aekCAvIGkxOG4g5a+556ewIC8g5pat54K55LiA6Ie0IHwg5LiA5p2h5ZG95Luk6L6T5Ye6IFBBU1MvRkFJTCB8CnwgQjcgfCBSRUFETUXvvIjlkKvmnKzlnLDov5DooYzjgIHlhoXlrrnnu7TmiqTjgIHlj5HluIPmtYHnqIvvvIkgfCDmlrDor7vogIUgMyDliIbpkp/lhoXog73mlLnkuIDmnaHkvZzlk4EgfAoKIyMjIOmYtuautSBDIMK3IOS9k+mqjOaJk+ejqO+8iFAy77yJCgpoZXJvIOWNoeaUueeJiOOAgemmluWxj+WvhuW6puOAgWAjd29yay88aWQ+YOOAgeaQnOe0ouWinuW8uuOAgTQwNCDop4bop4njgIHlm77moIfmuIXljZXjgIHmlofmoYjlj6PlvoTnu5/kuIDjgILmjInkvJjlhYjnuqfljZXni6zmjpLmnJ/jgIIKCi0tLQoKIyMgNS4g5piO56Gu5LiN5YGa55qE5LqL77yI6L6555WM77yJCgp8IOS4jeWBmiB8IOeQhueUsSB8CnwtLS18LS0tfAp8IOW8leWFpSBSZWFjdC9WdWUg5oiW5Lu75L2V5p6E5bu65bel5YW3IHwg6Zu25p6E5bu65piv5pys56uZ6IO9IuWPjOWHuyBpbmRleC5odG1sIOWwsei3kSLnmoTliY3mj5DvvIzkuZ/mmK/pg6jnvbLliLAgUGFnZXMg6Zu26YWN572u55qE5Y6f5ZugIHwKfCDmjqXnnJ/lrp7pk77kuIrmlbDmja4gfCDmnKznq5nmmK/kvZzlk4Hpm4bvvIzkuI3mmK8gZEFwcO+8m+S4gOaXpuaOpeecn+aVsOaNru+8jOWwseimgeiDjOWunuaXtuaAp+S4juato+ehruaAp+i0o+S7uyB8Cnwg5YGa5Lqu6ImyL+S4u+mimOWIh+aNoiB8IOahjOmdoumakOWWu+W7uueri+WcqCLmt7HlpJzntKsi5LiK77yM5o2i6Imy562J5LqO5o2i5Lq65qC8IHwKfCDmiornqpflj6PmlLnmiJDot6/nlLHvvIhIaXN0b3J5IEFQSe+8iSB8IOa3semTvueUqCBoYXNoIOW3sue7j+Wkn+eUqO+8m+aUuei3r+eUseS8muiuqemdmeaAgeaJmOeuoeWkmuS4gOWxgiByZXdyaXRlIOmFjee9riB8Cnwg5Yqg5ZCO56uvL+ihqOWNlSB8IOeOsOWcqCLlj6ror7vjgIHkuI3mlLbpm4bmlbDmja4i5piv5Y+v5L+h5bqm55qE5LiA6YOo5YiGIHwKCi0tLQoKIyMgNi4g6aqM5pS25riF5Y2V77yI5q+P5qyh5Y+R5biD5YmN6LeR5LiA6YGN77yJCgotIFsgXSBgP2xhbmc9ZW5gIOS4jum7mOiupOS4reaWh+S4pOenjeaooeW8j+S4i++8jOmhtemdouS4iuS4jeWHuueOsOWPpuS4gOenjeivreiogO+8iOS9nOWTgS/mlbDmja7lhoXlrrnpmaTlpJbvvIkKLSBbIF0g5omA5pyJ56qX5Y+j5Y+v5byA44CB5Y+v5YWz44CB5Y+v5pyA5bCP5YyW44CB5Y+v5pyA5aSn5YyW77ybRXNjIOWFs+acgOS4iuWxgu+8m2AvYCDog73mkJzliLDmr4/kuKrnqpflj6MKLSBbIF0gNTAwIHB4IC8gNzY4IHB4IC8gMTAyNCBweCAvIDE0NDAgcHgg5Zub5qGj5peg5qiq5ZCR5rua5Yqo44CB5peg5YWD57Sg6YeN5Y+gCi0gWyBdIOWIhuS6q+WNoeeJh++8iG9nOmltYWdl77yJ6IO95Ye65Zu+77ybYC9yb2JvdHMudHh0YOOAgWAvc2l0ZW1hcC54bWxg44CBYC80MDRgIOato+W4uAotIFsgXSDmlq3nvZHvvIjmiJblsY/olL0gZm9udHMuZ29vZ2xlYXBpcy5jb23vvInmiZPlvIDvvIzniYjlvI/kuI3loYwKLSBbIF0gYHRvb2xzL2NoZWNrLnB5YCDlhajnu78KCi0tLQoKIyMgNy4g5bu66K6u5o6S5pyfCgp8IOmYtuautSB8IOWGheWuuSB8IOS6pOS7mOeJqSB8CnwtLS18LS0tfC0tLXwKfCBBIHwgUDAg5LqU6aG5IHwg5LiA5qyh5o+Q5LqkICsg57q/5LiK5qC45a6eIHwKfCBCIHwgUDEg5LiD6aG5IHwg5Lik5qyh5o+Q5Lqk77yI5Y+v6L6+5oCnIC8g5bel56iL5YyW77yJIHwKfCBDIHwgUDIg5oyJ6ZyAIHwg5q+P5qyh5LiA6aG577yM54us56uL5o+Q5Lqk77yM5L6/5LqO5Zue5ruaIHwKCumYtuautSBBIOWujOaIkOWQju+8jOermeeCueWcqCLpmYznlJ/kurrnrKzkuIDmrKHmiZPlvIAgKyDliIbkuqvliLDnpL7kuqTlubPlj7AgKyDmkJzntKLlvJXmk47mlLblvZUi5LiJ5p2h6Lev5b6E5LiK6YO95LiN5YaN5pyJ5piO5pi+55+t5p2/77yb6Zi25q61IEIg5Yaz5a6a5a6D6IO95LiN6IO96ZW/5pyf57u05oqk77yb6Zi25q61IEMg5Yaz5a6a5a6D5aW95LiN5aW955yL44CCCgotLS0KCirmnKzmlofmoaPln7rkuo4gMjAyNi0xMi0wOSDnmoTku6PnoIHlv6vnhafkuI4gYGRyaWZ0d2Fsa2VyLnh5emAg57q/5LiK5a6e5rWL77yI6KeG5Y+jIDE0NDDDlzkwMCAvIDEyODDDlzYwMCAvIDg2MMOXNzYwIC8gNTAww5c4NDTvvIzkuK3oi7Hlj4zor63vvInjgIIqCg==
+# piaoshu 桌面站 · 完善建议书
+
+> 对象：`driftwalker.xyz`（代码库 `mirromeme-dot/piaoshuweb5`，本地 `piaoshu_v3/`）
+> 参照：`mirromeme-dot/piaoshu.soul`（同源模板，dogwifjob 式桌面 + 迷因币叙事）
+> 日期：2026-12-09　状态：待评审 → 评审通过后按阶段实施
+
+---
+
+## 0. 一句话结论
+
+本站的**视觉与交互底子已经成立**（窗口管理、深链、双语、数据驱动、开机自检都在），真正拖后腿的不是设计，而是三件事：
+
+1. **收尾没做完**——模板脚手架文案还留在页面上，版本号三处对不上，英文模式下菜单还是中文；
+2. **发布面缺失**——没有 canonical / 分享图 / sitemap / 404，站点在搜索引擎和社交平台上是"不可见"的；
+3. **工程护栏缺失**——没有校验脚本、没有 README，任何一次改动都只能靠肉眼验收。
+
+这三件都不涉及推翻设计，属于"补齐"，可以在一到两次提交内解决。
+
+---
+
+## 1. 现状盘点（可核对的事实）
+
+| 项 | 数值 | 说明 |
+|---|---|---|
+| 窗口数 | 10 | main / works / detail / preview / timeline / now / about / contact / lab / help |
+| 静态体积 | ≈328 KB | index.html 80 KB（含 35 KB 内联 SVG sprite）、CSS 72 KB、JS 105 KB、data 25 KB、作品封面 28 KB；不含字体 |
+| 像素图标 | 13 个 `<symbol>` | 内联 sprite，随 HTML 一次加载，无额外请求 |
+| 词典 | 165 键 × zh/en | 键位完全对称，英文词典无中文残留（已校验） |
+| 作品数据 | 8 条 | `data/works.js`，`data-stat` 自动同步 |
+| 交互 | 拖拽 / 最小化 / 最大化 / 级联 / Alt+Tab / `/` 搜索 / Esc / 深链 `#window-x` | 均在 |
+| 部署 | GitHub Pages（legacy build）+ CNAME | push main 即发布，无构建步骤 |
+
+**与 piaoshu.soul 的关系**：同源模板分叉。soul 走"迷因币 + 打工狗"叙事，本站走"个人品牌 + 协议矩阵"叙事，视觉语言（紫霓虹 + Win9x + 像素）一致。soul 那边多出来的东西，正是本站可以借的。
+
+---
+
+## 2. 对照 piaoshu.soul：差距表
+
+| soul 里的做法 | 本站现状 | 会打架的点 | 结论 |
+|---|---|---|---|
+| `data/*.json` + `fetch`，四级降级（RPC → 远程 → JSON → HTML 已有内容） | `data/*.js` 挂 `window.PIAOSHU_DATA` | 用 JS 是为了 `file://` 双击能开，换成 JSON 就丢了这一点；但 JSON 才能被工具校验、被非程序员编辑 | **不换格式，补校验**：保留 JS，另写脚本把 `data/*.js` 转出一份 `.json` 供校验与外部消费（P2） |
+| 词典外置 `data/i18n.*.json` | 词典内联在 `js/i18n.js`（30 KB） | 内联省一次请求、无 CORS 风险，165 键的体量也没到需要拆的程度 | **保持内联**，但把"键对称"写进校验脚本 |
+| `Status.exe` 七面板（网络/值班/工资/代币/持币/路线图/日志） | `Now.exe` 五面板（状态/位置/在做/在研/下一件/档期 + 周投入） | 本站是作品集不是代币站，链上面板没有意义 | **不加**，但把 Now 的"手动更新"做成可感知（见 P1-4） |
+| `Payroll.xls` 可排序、合计、空值沉底 | `Timeline.xls` 表格 | 本站时间线不需要排序 | **不加** |
+| `tools/run-checks.py` + `kb-test.html` 回归断言 | 无 | 无构建、无 CI，改动只能肉眼看 | **移植精简版**（P1-5） |
+| `README` + `DESIGN_SPEC` + `TECH_SPEC` 三份文档 | 无 | 仓库是公开的，别人（和三个月后的你）无从下手 | **补一份合并版 README**（P1-6） |
+| 深链 `#window-payroll` / `#payroll` | 已有 `#window-x` / `#x` | 作品级深链缺失，分享单件作品只能给首页 | **加 `#work/<id>`**（P2-3） |
+| 焦点管理：`focusWindow()` 把 DOM 焦点移进窗口 + `focusin` 委托 | 只切 `is-focused` 类，不动 DOM 焦点 | 键盘用户按 Tab 会穿到背后的桌面元素，读屏软件也不知道窗口已切换 | **必须补**（P1-1） |
+| ticker 在 `document.hidden` 时暂停 | 后台标签页继续跑（3 条 setTimeout 链，最密 900 ms） | 笔记本/手机上白耗电 | **补**（P1-3） |
+| 像素图标由脚本生成、有清单与语义表 | 内联 sprite，13 个 symbol 无文档 | 加图标时不知道命名规范、不知道哪个色是描边 | **补一张图标清单表**（P2-6） |
+
+---
+
+## 3. 问题清单
+
+### P0 · 硬伤（访客当场能看出"没做完"）
+
+**P0-1　联系窗口源码里留着写给站长的备注**
+`index.html` 的 `contact.noteMail` / `contact.noteSocial` 两个 `<span>` 里写的是：
+
+> 「把这里换成你的邮箱，或删掉这一行。」
+> 「社交账号同理。」
+
+JS 正常时它们被词典里的空字符串覆盖，**访客看不到**；但脚本失败、首帧渲染、或有人关掉 JS 时就会露出来。同时 i18n 键名与内容错位：`contact.mail` 指向 answeb4、`contact.x` 指向 0xsoul、`contact.tg` 指向 Flyx402、`contact.wechat` 指向 Web5.blog——下次改文案的人一定会改错行。
+
+**P0-2　版本号三处不一致**
+`index.html:139` 默认文案 `v1.0.0`、词典 `main.version` = `v4.0.5`、开机日志 `PIAOSHU BIOS v1.0.4`。JS 正常时你只看到 v4.0.5，一旦脚本失败或首帧就露馅。
+
+**P0-3　英文模式有 9 处中文**
+实测（`?lang=en` 下扫描未接 i18n 的中文文本）：
+
+| 位置 | 文本 |
+|---|---|
+| Timeline 菜单栏 | 文件 / 编辑 / 视图 / 插入 / 工具 / 帮助 |
+| Notepad 菜单栏 | 文件 / 编辑 / 格式 / 查看 / 帮助 |
+| 表格 caption | 创作与工作记录 |
+| Contact 四条链接说明 | 去中心化域名解析系统 / 主权身份层 / HTTP 402微支付网关 / 去中心化智能体雇佣市场 |
+
+菜单栏是静态 HTML，没有 `data-i18n`，切语言时不动。
+
+**P0-4　发布面为零**
+`canonical`、`og:image`、`og:url`、`twitter:card`、`robots.txt`、`sitemap.xml`、`404.html` 全部缺失（前两项在源码里是注释状态，写着"上线后补"——已经上线了）。后果：分享到微信/X/Telegram 是一张纯文字卡；搜索引擎没有规范 URL；访问错路径得到 GitHub 默认白页。
+
+**P0-5　H1 是 "Me.exe"**
+`<h1 id="main-title">Me.exe</h1>` 是窗口标题栏，品牌名 `PIAOSHU.SOUL` 却是 `<h2>`。搜索引擎与读屏软件拿到的页面主标题是"Me.exe"。
+
+**P0-6　深链打开后，目标窗口被主窗口盖住**（本次已修）
+`#works` 这类深链在 420 ms 时打开目标窗口，但开机动画约 1.66 s 结束后 `finish()` 会无条件 `WM.focus('main')`，把主窗口提到最前。结果：**分享出去的深链，收件人看到的是主窗口，目标窗口被压在下面**——深链等于白做。
+
+**P0-7　DEMO 口径需要你拍板**（不建议我替你决定）
+作品窗口的徽章写着「以下为占位示例 · 换成真实协议模块只需改 data/works.js，别问我要不要加个加载动画」，时间线写着「全部为示例行 · 编辑 data/timeline.js」，详情页写着「示例内容 · 替换 data/works.js」。
+
+这里混了三种东西：**自嘲梗**（"别问我要不要加载动画"，保留）、**给站长的操作说明**（"改 data/works.js"，应当删掉或移进 README）、**内容免责声明**（"以下为占位示例"）。
+
+第三种最要命：如果这 8 条就是你的真实协议，那句"占位示例"是在自己拆台；如果确实还没填真内容，那首页的"8 个协议"就是在充数。两种情况的处理方式相反，**需要你给一个口径**：
+
+- A. 内容是真的 → 删掉"占位示例"，只留一句"协议细节以各自站点为准"；
+- B. 内容还是草稿 → 保留 DEMO，但把文案改成"施工中"，并把数量从"8 个协议"改成"8 个模块（在建）"。
+
+在没确认前，我只清理了其中的操作说明部分，没有动免责声明。
+
+### P1 · 结构性（影响可信度与维护成本）
+
+**P1-1　窗口打开不接管焦点**
+`js/windows.js:91` 的 `open()` 只加类、改 z-index，不 `focus()` 节点；窗口也没有 `tabindex="-1"`。键盘用户点开窗口后，Tab 焦点仍在侧栏图标上。
+
+**P1-2　任务栏按钮缺状态语义**
+`js/taskbar.js:33` 只加 `.is-active` 类，没有 `aria-pressed` / `aria-current`。读屏软件读不出"哪个窗口是当前窗口"。
+
+**P1-3　ticker 后台不停**
+`js/ticker.js:90` 用 `setTimeout` 自循环，三条链最密 900 ms，页面切到后台仍在跑。
+
+**P1-4　Now 的"手动更新"不可感知**
+`data/now.js` 的 `meta.updated` 是 2026-12-04，页面上以"最后更新 2026-12-04"呈现。今天是 12-09。`now` 类页面的全部信用都建立在"新鲜"上，一旦读者发现是五天前的，这个窗口就失去意义。建议：超过 14 天自动降级为"档案快照"样式（灰化 + 提示），并在 README 里写死"每周一更新"。
+
+**P1-5　没有校验脚本**
+现在的验收方式是"打开看看"。至少需要四条自动检查：JS 语法、JSON/数据对象可解析、i18n 键 zh/en 对称、JS 断点常量（768）与 CSS 断点一致。
+
+**P1-6　没有 README**
+公开仓库首页是空的。至少要写清：这是什么、怎么本地跑、内容改哪个文件、怎么发布。
+
+**P1-7　缓存版本号不统一**
+只有 4 个文件带 `?v=`，值还是两个（`20261209` 与 `20261209d`）。改一次 CSS 要手动记得加版本，迟早漏。
+
+**P1-8　像素字体依赖 Google Fonts**
+`Press Start 2P` + `VT323` 走 Google CDN。这两个字体是本站视觉的命根子，一旦 CDN 不可达（国内网络常见），标题会退回等宽字体，整套"1998 年"的幻觉当场破功。建议自托管 woff2（两族合计约 40–60 KB，可子集化到拉丁基本区）。
+
+### P2 · 打磨（体验与工程）
+
+**P2-1　首屏右侧 hero 卡是页面上最弱的一块**
+190 px 宽、96 px 的票图标居中、两行说明文字。它占了首屏 1/4 的横向空间却没承载信息。三个方向任选：
+- 换成"系统信息卡"（版本 / 栈 / 运行时长 / 协议矩阵四枚小图标）；
+- 换成真正的 32×32 像素肖像放大到 192 px（soul 的 `piaoshu-hero.png` 就是这个规格）；
+- 缩到 120 px，把横向空间还给正文。
+
+**P2-2　首屏密度偏高**
+720 px 宽的主窗口里塞了：状态条 + 数据条 + eyebrow + 标题 + slogan 块 + 4 行段落 + 4 个按钮 + 4 格统计 + 脚注。在 600 px 高的窗口里必然出现滚动条，而"滚动条"这件事本身就和"桌面"隐喻相冲。建议：tagline 收到 2 行 + "展开"，或整段移到 About。
+
+**P2-3　作品没有独立 URL**
+Lab 里把"作品深链"列为"想法"，但窗口级深链其实已经做了。缺的是 `#work/<id>`——分享单个协议模块时只能给首页。
+
+**P2-4　搜索只匹配窗口标题**
+`js/taskbar.js:98` 只比对菜单项文本。建议同时匹配作品名与标签，`/` 直接跳到对应作品。
+
+**P2-5　404 页**
+GitHub Pages 默认 404 是白底黑字，和本站气质完全断裂。做一个蓝屏风格 `404.html`（成本极低，收益是"连出错都是设计的一部分"）。
+
+**P2-6　图标清单缺文档**
+13 个 symbol 没有命名规范与语义表。soul 的 `DESIGN_SPEC` 有完整表格，本站应补一张同样粒度的。
+
+**P2-7　文案口径漂移**
+`main.status` 是"在线 · 主权协议构建中"，`now.state.status` 是"在线 · 协议迭代中"；`main.statWorks` 标签叫"协议"，但 8 条里有 3 条是理论写作。同一件事两个说法，读者会怀疑数据是编的。
+
+---
+
+## 4. 分阶段方案
+
+### 阶段 A · 收尾与发布面（P0，本次已实施）
+
+| # | 动作 | 改动文件 | 状态 |
+|---|---|---|---|
+| A1 | 联系窗口去掉站长备注，键名语义化（`contact.descAnsweb4` 等），中英同步 | `index.html`、`js/i18n.js` | ✅ |
+| A2 | 版本号统一为 `v4.0.5`（含开机日志） | `index.html`、`js/app.js` | ✅ |
+| A3 | 菜单栏 / caption / 联系链接说明接入 i18n（新增 12 个词条，zh/en 各 172 键） | `index.html`、`js/i18n.js` | ✅ |
+| A4 | 补 `canonical`、`og:url`、`og:image`（1200×630）、`og:locale`、`twitter:card`、`robots.txt`、`sitemap.xml`、`404.html` | `index.html`、`assets/og.png`、`assets/og-source.html`、`robots.txt`、`sitemap.xml`、`404.html` | ✅ |
+| A5 | H1 让给品牌名，窗口标题降为 h2 | `index.html` | ✅ |
+| A6 | 修复深链被主窗口盖住 | `js/app.js` | ✅ |
+| A7 | DEMO 口径（P0-7） | — | ⏳ 待你决策 |
+
+验收结果：`?lang=en` 下扫描非数据内容的中文残留 = **0**；文档 H1 唯一且为 `PIAOSHU.SOUL`；`#works` 深链打开后 Works.folder 位于最上层且完整可见。
+
+风险：A4 的分享图需要一张 1200×630 的静态图，若暂缺则先用现有像素图放大生成，后续可替换。
+
+### 阶段 B · 可达性与工程护栏（P1）
+
+| # | 动作 | 验收标准 |
+|---|---|---|
+| B1 | 窗口 `tabindex="-1"`，`open()` 移交焦点；`focusin` 委托同步活动窗口 | 纯键盘：Tab 进侧栏 → Enter 开窗 → 焦点在窗口内 → Esc 关闭 → 焦点回图标 |
+| B2 | 任务栏按钮补 `aria-pressed`；最小化窗口按钮补 `aria-label` | 读屏能读出"当前窗口" |
+| B3 | ticker 加 `visibilitychange` 暂停/补帧 | 切后台 10 s 后回来，数字不跳变、CPU 占用归零 |
+| B4 | 统一版本常量（构建时批量替换 `?v=`） | 所有 CSS/JS 引用版本一致 |
+| B5 | 像素字体自托管 + 本地回退 | 断网打开仍为像素字体 |
+| B6 | `tools/check.py`：JS 语法 / 数据可解析 / i18n 对称 / 断点一致 | 一条命令输出 PASS/FAIL |
+| B7 | README（含本地运行、内容维护、发布流程） | 新读者 3 分钟内能改一条作品 |
+
+### 阶段 C · 体验打磨（P2）
+
+hero 卡改版、首屏密度、`#work/<id>`、搜索增强、404 视觉、图标清单、文案口径统一。按优先级单独排期。
+
+---
+
+## 5. 明确不做的事（边界）
+
+| 不做 | 理由 |
+|---|---|
+| 引入 React/Vue 或任何构建工具 | 零构建是本站能"双击 index.html 就跑"的前提，也是部署到 Pages 零配置的原因 |
+| 接真实链上数据 | 本站是作品集，不是 dApp；一旦接真数据，就要背实时性与正确性责任 |
+| 做亮色/主题切换 | 桌面隐喻建立在"深夜紫"上，换色等于换人格 |
+| 把窗口改成路由（History API） | 深链用 hash 已经够用；改路由会让静态托管多一层 rewrite 配置 |
+| 加后端/表单 | 现在"只读、不收集数据"是可信度的一部分 |
+
+---
+
+## 6. 验收清单（每次发布前跑一遍）
+
+- [ ] `?lang=en` 与默认中文两种模式下，页面上不出现另一种语言（作品/数据内容除外）
+- [ ] 所有窗口可开、可关、可最小化、可最大化；Esc 关最上层；`/` 能搜到每个窗口
+- [ ] 500 px / 768 px / 1024 px / 1440 px 四档无横向滚动、无元素重叠
+- [ ] 分享卡片（og:image）能出图；`/robots.txt`、`/sitemap.xml`、`/404` 正常
+- [ ] 断网（或屏蔽 fonts.googleapis.com）打开，版式不塌
+- [ ] `tools/check.py` 全绿
+
+---
+
+## 7. 建议排期
+
+| 阶段 | 内容 | 交付物 |
+|---|---|---|
+| A | P0 五项 | 一次提交 + 线上核实 |
+| B | P1 七项 | 两次提交（可达性 / 工程化） |
+| C | P2 按需 | 每次一项，独立提交，便于回滚 |
+
+阶段 A 完成后，站点在"陌生人第一次打开 + 分享到社交平台 + 搜索引擎收录"三条路径上都不再有明显短板；阶段 B 决定它能不能长期维护；阶段 C 决定它好不好看。
+
+---
+
+*本文档基于 2026-12-09 的代码快照与 `driftwalker.xyz` 线上实测（视口 1440×900 / 1280×600 / 860×760 / 500×844，中英双语）。*
