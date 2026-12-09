@@ -295,8 +295,9 @@
 /* =====================================================================
    2. 作品陈列 Works.folder (#window-works)
    ===================================================================== */
-#window-works {
-  width: 800px;
+#window-works,
+#window-column {
+  width: 860px;
   max-width: calc(100vw - 160px);
 }
 
@@ -1361,4 +1362,134 @@ html[data-lang="zh"] .preview-caption {
   font-family: var(--font-cjk-ui);
   font-size: 11.5px;
   letter-spacing: 0.02em;
+}
+
+/* =====================================================================
+   piaoshu1001.folder — 飘客行专栏
+   三卷手记的静态展示：左侧文件夹视图，不渲染文章内容，
+   只交代主体思想与迁往独立站的去向。文章上线后由独立站承接。
+   ===================================================================== */
+#window-column .win9x-window__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: linear-gradient(180deg, #150322 0%, var(--bg-deep) 100%);
+  color: var(--text-light);
+}
+
+.column-hero {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid rgba(139, 61, 255, 0.3);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 0, 212, 0.12), transparent 55%),
+    rgba(13, 0, 21, 0.45);
+}
+
+.column-hero__kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel-ui);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.column-hero__creed {
+  margin: 0 0 8px;
+  color: var(--barkley-header);
+  font-family: var(--font-cjk-ui);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-shadow: 0 0 10px rgba(255, 210, 63, 0.28);
+}
+
+.column-hero__note {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-cjk-ui);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.column-volumes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.column-volume {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 130px;
+  padding: var(--space-3);
+  border: 1px solid rgba(139, 61, 255, 0.45);
+  background: linear-gradient(160deg, rgba(21, 3, 34, 0.9), rgba(13, 0, 21, 0.75));
+}
+
+.column-volume::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(0, 240, 255, 0.08);
+  pointer-events: none;
+}
+
+.column-volume__index {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.column-volume__name {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.column-volume--piao .column-volume__name { color: var(--accent-cyan); text-shadow: var(--neon-glow-cyan); }
+.column-volume--ke .column-volume__name { color: var(--accent-purple); text-shadow: var(--neon-glow-purple); }
+.column-volume--xing .column-volume__name { color: #ff00d4; text-shadow: 0 0 8px rgba(255, 0, 212, 0.6); }
+
+.column-volume__desc {
+  margin: 0;
+  color: #d8cbe6;
+  font-family: var(--font-cjk-ui);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.column-volume__state {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 2px 6px;
+  border: 1px dashed rgba(185, 169, 212, 0.55);
+  color: var(--muted);
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.column-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: auto;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border-top: 1px solid rgba(139, 61, 255, 0.3);
+}
+
+.column-foot__hint {
+  color: var(--muted);
+  font-family: var(--font-cjk-ui);
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .column-volumes { grid-template-columns: 1fr; }
+  .column-volume { min-height: 0; }
 }

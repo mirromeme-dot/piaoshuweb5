@@ -843,6 +843,53 @@ window.PIAOSHU_DATA.works = {
         },
         "url": "https://nous402.xyz/#/"
       }
+    },
+    {
+      "id": "piaoshu1001-column",
+      "index": "18",
+      "art": 2,
+      "cover": "assets/works/piaoshu1001-column.svg",
+      "icon": "doc",
+      "cat": "thought",
+      "year": "2026",
+      "title": {
+        "zh": "飘客行 · 一千零一篇",
+        "en": "Piaoshu Columns · 1001 Essays"
+      },
+      "role": {
+        "zh": "理论写作",
+        "en": "Theoretical writing"
+      },
+      "client": {
+        "zh": "个人创作",
+        "en": "Self-initiated"
+      },
+      "duration": {
+        "zh": "1001 篇",
+        "en": "1001 essays"
+      },
+      "summary": {
+        "zh": "写作专栏，计划登载 1001 篇，按上卷「飘」、中卷「客」、下卷「行」编排。飘是离开既定坐标，客是作为旁观者进入世界，行是把判断落回行动——从解构到安顿再到实践。代码是向外构建秩序，写文章是向内安顿灵魂，两者合二为一，就是你。内容正在整理中，尚未发布；后期迁往 piaoshu1001.xyz。",
+        "en": "A long-form writing column planned for 1001 essays, arranged in three volumes: Piao, Ke and Xing. Piao is leaving established coordinates; Ke is entering the world as an observer; Xing is bringing judgment back into action, a path from deconstruction to settlement and then to practice. Code builds order outward; writing settles the soul inward. The two, combined, are you. The essays are still being organized and not yet published; the column will later move to its own independent site at piaoshu1001.xyz."
+      },
+      "highlight": {
+        "zh": "代码向外构建秩序，文字向内安顿灵魂。",
+        "en": "Code builds order outward; words settle the soul inward."
+      },
+      "tags": [
+        "Long-form Writing",
+        "Web4.0",
+        "Column",
+        "1001 Essays",
+        "Soul & Order"
+      ],
+      "link": {
+        "label": {
+          "zh": "访问专栏",
+          "en": "Visit column"
+        },
+        "url": "https://piaoshu1001.xyz/"
+      }
     }
   ]
 };
