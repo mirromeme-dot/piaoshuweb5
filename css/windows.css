@@ -219,21 +219,30 @@
   100% { }
 }
 
+/* 右上角「模拟」角标：完全收在数据条边框内。
+   早期版本用 top:-7px 跨在边框上，视觉上像贴纸，但任何上方裁切边界
+   （窗口内容区滚动到顶边时最明显）都会把它切掉一截，故改为内嵌角标。 */
 .main-ticker__sim {
   position: absolute;
-  top: -7px;
-  right: 8px;
+  top: 5px;
+  right: 6px;
+  z-index: 2;
   padding: 0 4px;
   font-family: var(--font-pixel-ui);
   font-size: 11px;
-  line-height: 14px;
+  line-height: 13px;
   color: var(--bg-deep);
   background: var(--accent-cyan);
 }
 
+/* 给角标让位，避免压住第三格的指标名 */
+.main-ticker__item:last-of-type { padding-right: 48px; }
+
 @media (max-width: 768px) {
   .main-ticker { grid-template-columns: 1fr; }
   .main-ticker__item { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .main-ticker__item:last-of-type { padding-right: 10px; }
+  .main-ticker__item:first-of-type { padding-right: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
