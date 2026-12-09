@@ -30,11 +30,6 @@
   --notepad-yellow: #fff8b0;
   --barkley-header: #ffd23f;
 
-  /* ---- DEMO 徽章 ---- */
-  --demo-badge-bg: #1a0525;
-  --demo-badge-fg: #ff9bec;
-  --demo-badge-border: #ff00d4;
-
   /* ---- 霓虹光 ---- */
   --neon-glow-cyan: 0 0 6px var(--accent-cyan), 0 0 14px rgba(0, 240, 255, 0.55);
   --neon-glow-pink: 0 0 6px var(--accent-pink), 0 0 16px rgba(255, 0, 212, 0.5);
@@ -64,9 +59,12 @@
     inset 2px 2px 0 var(--text-dark),
     inset -2px -2px 0 var(--win-gray-light);
 
-  /* ---- 字体 ---- */
-  --font-pixel: "Press Start 2P", "Courier New", monospace;
-  --font-pixel-ui: "VT323", "Consolas", monospace;
+  /* ---- 字体 ----
+     Press Start 2P / VT323 由 css/fonts.css 自托管（latin 子集）；
+     两套字体无汉字字形，故在等宽兜底前挂 CJK 回退，避免中文掉进
+     系统默认等宽字体。 */
+  --font-pixel: "Press Start 2P", "Courier New", var(--font-cjk-label), monospace;
+  --font-pixel-ui: "VT323", "Consolas", var(--font-cjk-ui), monospace;
   --font-cjk-ui: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", sans-serif;
   --font-cjk-label: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", monospace;
   --font-ui: "MS Sans Serif", Tahoma, "Segoe UI", Arial, var(--font-cjk-ui), sans-serif;

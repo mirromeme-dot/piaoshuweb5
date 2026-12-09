@@ -225,6 +225,17 @@
   function deepLink() {
     var hash = (location.hash || '').replace(/^#\/?/, '');
     if (!hash) return;
+
+    // 单件作品深链：/#work/<id>
+    if (hash.indexOf('work/') === 0) {
+      var wid = hash.slice(5);
+      try { wid = decodeURIComponent(wid); } catch (e) {}
+      setTimeout(function () {
+        if (global.WORKS && WORKS.openById) WORKS.openById(wid);
+      }, 420);
+      return;
+    }
+
     var node = document.getElementById('window-' + hash);
     if (node) setTimeout(function () { WM.open(hash); }, 420);
   }

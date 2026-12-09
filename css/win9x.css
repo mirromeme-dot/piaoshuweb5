@@ -317,58 +317,6 @@
 .pixel-icon--32 { width: 32px; height: 32px; }
 
 /* ---------------------------------------------------------------------
-   DEMO / 占位徽章（识别「样本数据」的唯一标记）
-   --------------------------------------------------------------------- */
-.demo-badge,
-.demo-flag {
-  display: inline-block;
-  padding: 4px 8px;
-  border: 1px solid var(--demo-badge-border);
-  border-radius: 0;
-  background: var(--demo-badge-bg);
-  color: var(--demo-badge-fg);
-  font-family: var(--font-pixel-ui);
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.demo-flag {
-  align-self: flex-start;
-  margin-top: 1px;
-}
-
-.demo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.demo-chip__tag {
-  color: var(--demo-badge-fg);
-  font-weight: 700;
-  font-family: var(--font-pixel-ui);
-}
-
-.demo-chip__sep {
-  display: inline-block;
-  width: 1px;
-  align-self: stretch;
-  min-height: 11px;
-  background: var(--win-dark);
-}
-
-.demo-chip__desc {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  letter-spacing: 0;
-  color: var(--demo-badge-fg);
-  opacity: 0.85;
-}
-
-/* ---------------------------------------------------------------------
    滚动条（Webkit / Firefox）
    --------------------------------------------------------------------- */
 .win9x-window__content::-webkit-scrollbar,

@@ -3,6 +3,9 @@
    纯前端模拟，不连任何 API。数值由固定起点 + 经过时间推算，
    所以刷新页面、不同访客看到的数字是连续的，不会每次归零。
    条上带「SIM」标记，明确告诉访客这是模拟数据。
+
+   页面切到后台（document.hidden）时暂停全部定时器，回到前台再恢复，
+   避免笔记本/手机在不可见的标签页里白耗电。
    ===================================================================== */
 (function (global) {
   'use strict';
@@ -42,6 +45,11 @@
     }
   ];
 
+  var units = [];   // 每个指标一个运行单元：{ m, el, last, timer, compute }
+  var rootEl = null;
+  var reduce = false;
+  var paused = false;
+
   function lang() {
     if (global.U && typeof global.U.lang === 'function') return global.U.lang() === 'en' ? 'en' : 'zh';
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
@@ -70,30 +78,100 @@
     el.classList.add('is-tick');
   }
 
+  /* 清掉所有存活句柄；重复调用安全 */
+  function clearAll() {
+    for (var i = 0; i < units.length; i++) {
+      if (units[i].timer !== null) {
+        global.clearTimeout(units[i].timer);
+        units[i].timer = null;
+      }
+    }
+  }
+
+  /* 给单个单元排下一次 tick；暂停状态下不排程 */
+  function schedule(u) {
+    if (paused) return;
+    u.timer = global.setTimeout(function () {
+      u.timer = null;
+      if (paused) return;      // 隐藏瞬间的残余回调，丢弃
+      u.compute();
+      schedule(u);
+    }, rand(u.m.tick));
+  }
+
+  /* 回前台：先清空，保证只有一套定时器；再立刻重算一次，最后续排 */
+  function resume() {
+    paused = false;
+    if (rootEl) rootEl.setAttribute('data-paused', '0');
+    clearAll();
+    for (var i = 0; i < units.length; i++) {
+      units[i].compute();
+      schedule(units[i]);
+    }
+  }
+
+  /* 切后台：停表并打标记 */
+  function pause() {
+    paused = true;
+    clearAll();
+    if (rootEl) rootEl.setAttribute('data-paused', '1');
+  }
+
+  function onVisibility() {
+    if (document.hidden) pause();
+    else resume();
+  }
+
+  function onPageHide() {
+    paused = true;
+    clearAll();
+  }
+
+  function onPageShow(e) {
+    if (!e.persisted) return;  // 正常加载由 start 负责
+    if (document.hidden) pause();
+    else resume();             // 从 bfcache 恢复时重新起表
+  }
+
   function start(root) {
-    var reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rootEl = root;
+    reduce = !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     METRICS.forEach(function (m) {
       var el = root.querySelector('[data-ticker="' + m.key + '"]');
       if (!el) return;
-      var last = null;
+      var u = { m: m, el: el, last: null, timer: null };
 
-      function update() {
+      // 只负责算值与渲染，不碰定时器
+      u.compute = function () {
         var v = valueAt(m, Date.now());
-        if (last !== null && m.perSec > 0 && v < last) v = last; // 累计类数字只增不减
-        last = v;
+        if (u.last !== null && m.perSec > 0 && v < u.last) v = u.last; // 累计类数字只增不减
+        u.last = v;
         var text = m.fmt(v);
         if (el.textContent !== text) {
           el.textContent = text;
           if (!reduce) flash(el);
         }
-        global.setTimeout(update, rand(m.tick));
-      }
-      update();
+      };
+
+      units.push(u);
     });
 
     applyLabels(root);
     document.addEventListener('langchange', function () { applyLabels(root); });
+
+    // 首次渲染（即使加载时就不可见，也先给出一个合理数值）
+    for (var i = 0; i < units.length; i++) units[i].compute();
+
+    paused = !!document.hidden;
+    root.setAttribute('data-paused', paused ? '1' : '0');
+    if (!paused) {
+      for (var j = 0; j < units.length; j++) schedule(units[j]);
+    }
+
+    document.addEventListener('visibilitychange', onVisibility);
+    global.addEventListener('pagehide', onPageHide);
+    global.addEventListener('pageshow', onPageShow);
   }
 
   function init() {

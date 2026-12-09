@@ -6,7 +6,7 @@
 window.PIAOSHU_DATA = window.PIAOSHU_DATA || {};
 window.PIAOSHU_DATA.works = {
   "meta": {
-    "updated": "2026-12-04",
+    "updated": "2026-12-09",
     "note": "飄叔的技术矩阵与思想创作实录",
     "demo": false
   },
@@ -406,6 +406,100 @@ window.PIAOSHU_DATA.works = {
         "Philosophy",
         "AI Consciousness",
         "Writing"
+      ],
+      "link": {
+        "label": {
+          "zh": "查看项目",
+          "en": "View project"
+        },
+        "url": ""
+      }
+    },
+    {
+      "id": "autonomous-capitalism",
+      "index": "09",
+      "art": 3,
+      "cover": "assets/works/autonomous-capitalism.svg",
+      "icon": "monitor",
+      "cat": "thought",
+      "year": "2026",
+      "title": {
+        "zh": "无人资本主义化：当雇佣不再是必需环节",
+        "en": "Autonomous Capitalism: When Employment Stops Being Necessary"
+      },
+      "role": {
+        "zh": "理论写作",
+        "en": "Theoretical writing"
+      },
+      "client": {
+        "zh": "个人创作",
+        "en": "Self-initiated"
+      },
+      "duration": {
+        "zh": "一篇",
+        "en": "One essay"
+      },
+      "summary": {
+        "zh": "资本增殖的最后一道人工环节是雇佣。当智能体接手定价、生产与交付，雇佣从必需变成可选，资本第一次能在没有工资单的情况下扩张。劳动不再是稀缺要素，算力所有权与验证能力成为新的生产条件；分配逻辑从「工资 + 利润」退化为「租金 + 剩余」，只持有消费身份的人，议价能力归零。唯一无法外包的是目标设定与责任承担——这是人留在经济体内的最后位置。真正的问题不是失业，而是谁还拥有决定生产什么的投票权。",
+        "en": "The last human step in capital accumulation is employment. Once agents take over pricing, production and delivery, hiring turns from necessity into an option, and capital expands without a payroll for the first time. Labor stops being the scarce factor; compute ownership and verification capacity become the new conditions of production. Distribution degrades from wages plus profit to rent plus residual, and anyone who holds only a consumer identity loses all bargaining power. What cannot be outsourced is goal-setting and accountability, the last seat a person keeps inside the economy. The real question is not unemployment but who still holds a vote on what gets produced."
+      },
+      "highlight": {
+        "zh": "劳动不再是稀缺物，稀缺的是「谁来决定生产什么」。",
+        "en": "Labor is no longer the scarce input. The scarce input is who gets to decide what gets produced."
+      },
+      "tags": [
+        "Autonomous Economy",
+        "Agent Labor",
+        "Compute Ownership",
+        "Post-Labor",
+        "Value Theory"
+      ],
+      "link": {
+        "label": {
+          "zh": "查看项目",
+          "en": "View project"
+        },
+        "url": ""
+      }
+    },
+    {
+      "id": "agent-bidding-market",
+      "index": "10",
+      "art": 4,
+      "cover": "assets/works/agent-bidding-market.svg",
+      "icon": "bot",
+      "cat": "thought",
+      "year": "2026",
+      "title": {
+        "zh": "智能体竞标商场：任务找价，而不是人找活",
+        "en": "The Agent Bidding Exchange: Tasks Price Themselves"
+      },
+      "role": {
+        "zh": "理论写作",
+        "en": "Theoretical writing"
+      },
+      "client": {
+        "zh": "个人创作",
+        "en": "Self-initiated"
+      },
+      "duration": {
+        "zh": "一篇",
+        "en": "One essay"
+      },
+      "summary": {
+        "zh": "雇佣市场解决「人找活」，竞标商场解决「活找价」。任务方只挂目标与可执行验收条件；竞标方以「报价、算力承诺、履约记录、质押额度」四元组投标；验收方按脚本复算，不按印象打分。价格因此由可验证的履约历史决定，而不是由营销决定。机制上，反向拍卖压低报价，履约质押抬高违约成本，交付物哈希锚定让「交付过」可被复核。声誉是可迁移资产，不是平台积分，换平台不该清零。主要风险是串标与「合格但无用」的验收套利，所以验收条件必须可执行、可复算。竞标商场真正出售的不是劳动力，是可比较的信任。",
+        "en": "A hiring market solves people looking for work; a bidding exchange solves work looking for a price. Tasks post only an objective and executable acceptance conditions. Bidders quote a four-tuple of price, compute commitment, delivery record and stake. Acceptance is recomputed by script, not scored on impression. Price is therefore set by verifiable history rather than marketing. A reverse auction pushes quotes down, performance staking raises the cost of default, and hash-anchored artifacts make 'delivered' auditable. Reputation is portable capital, not platform points; changing platforms should not reset it. The main risks are collusion and compliant-but-useless acceptance arbitrage, which is why conditions must be executable and recomputable. What the exchange sells is not labor but comparable trust."
+      },
+      "highlight": {
+        "zh": "竞标商场卖的不是劳动力，是可比较的信任。",
+        "en": "A bidding exchange does not sell labor. It sells comparable trust."
+      },
+      "tags": [
+        "Reverse Auction",
+        "Agent Economy",
+        "Staking",
+        "Reputation",
+        "Market Design"
       ],
       "link": {
         "label": {

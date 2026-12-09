@@ -30,10 +30,14 @@
       var node = document.getElementById('window-' + id);
       if (!node) return;
 
+      var active = WM.focused === id && !WM.isMinimized(id);
+
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'taskbar-item' + (WM.focused === id && !WM.isMinimized(id) ? ' is-active' : '');
+      btn.className = 'taskbar-item' + (active ? ' is-active' : '');
       btn.setAttribute('data-target', id);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) btn.setAttribute('aria-current', 'true');
       btn.title = titleOf(node);
 
       var href = iconHref(node);
@@ -51,7 +55,7 @@
         } else if (WM.focused === id) {
           WM.minimize(id);
         } else {
-          WM.focus(id);
+          WM.focus(id, true);
         }
       });
 

@@ -16,9 +16,37 @@
   var zTop = 200;
   var cascade = 0;
   var focusedId = null;
+  var focusGuard = false;   // 防止程序性移动焦点时被 focusin 委托再次处理
 
   function el(id) {
     return document.getElementById('window-' + id);
+  }
+
+  // 取词典文案；键缺失时 I18N.t 会原样返回键名，这里统一回退
+  function t(key, fallback) {
+    var dict = global.I18N;
+    if (dict && typeof dict.t === 'function') {
+      var v = dict.t(key);
+      if (v && v !== key) return v;
+    }
+    return fallback;
+  }
+
+  // 元素是否还能安全接收焦点（仍在文档里、有布局盒、支持 focus）
+  function canRestore(node) {
+    if (!node || node === document.body || typeof node.focus !== 'function') return false;
+    if (node.isConnected === false) return false;
+    if (!document.documentElement.contains(node)) return false;
+    if (!node.getClientRects().length) return false;
+    return true;
+  }
+
+  function focusSafely(node) {
+    try {
+      node.focus({ preventScroll: true });
+    } catch (err) {
+      try { node.focus(); } catch (err2) { /* 旧浏览器兜底 */ }
+    }
   }
 
   function allWindows() {
@@ -72,9 +100,13 @@
   /* ------------------------------------------------------------------
      焦点 / 打开 / 关闭
      ------------------------------------------------------------------ */
-  function focus(id) {
+  // moveFocus 为真时把 DOM 焦点移到窗口容器；默认只做视觉置顶，
+  // 避免首屏加载抢焦点或引发页面滚动。
+  function focus(id, moveFocus) {
     var node = typeof id === 'string' ? el(id) : id;
     if (!node || !isOpen(node)) return;
+
+    if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
 
     allWindows().forEach(function (n) {
       if (n !== node) n.classList.remove('is-focused');
@@ -86,18 +118,30 @@
     }
     focusedId = node.getAttribute('data-window');
     emit();
+
+    if (moveFocus) {
+      focusGuard = true;
+      focusSafely(node);
+      focusGuard = false;
+    }
   }
 
   function open(id) {
     var node = el(id);
     if (!node) return null;
 
+    // 记录打开前的焦点位置，关闭时优先还回去
+    var prev = document.activeElement;
+    if (prev && prev !== document.body && !node.contains(prev)) {
+      node.__wmReturnFocus = prev;
+    }
+
     node.hidden = false;
     node.classList.remove('is-closed', 'is-minimized');
     node.style.display = '';
 
     place(node);
-    focus(node);
+    focus(node, true);
 
     // 移动端：窗口在层内顶部对齐
     var content = node.querySelector('.win9x-window__content');
@@ -109,14 +153,23 @@
   function close(id) {
     var node = typeof id === 'string' ? el(id) : id;
     if (!node) return;
+
+    var returnTo = node.__wmReturnFocus || null;
+    node.__wmReturnFocus = null;
+
     node.hidden = true;
     node.classList.add('is-closed');
     node.classList.remove('is-focused', 'is-minimized', 'is-maximized');
-    if (focusedId === node.getAttribute('data-window')) focusedId = null;
+    var winId = node.getAttribute('data-window');
+    if (focusedId === winId) focusedId = null;
     emit();
-    // 焦点归还给触发它的侧栏图标，键盘用户不会掉到页首
-    var trigger = document.querySelector('.sidebar__icon[data-open="' + node.getAttribute('data-window') + '"]');
-    if (trigger) trigger.focus({ preventScroll: true });
+
+    // 焦点归还顺序：打开前的元素 → 侧栏图标 → 开始按钮（避免落到 body）
+    if (canRestore(returnTo)) { focusSafely(returnTo); return; }
+    var trigger = document.querySelector('.sidebar__icon[data-open="' + winId + '"]');
+    if (canRestore(trigger)) { focusSafely(trigger); return; }
+    var start = document.getElementById('start-button');
+    if (start) focusSafely(start);
   }
 
   function minimize(id) {
@@ -124,8 +177,15 @@
     if (!node) return;
     node.classList.add('is-minimized');
     node.classList.remove('is-focused');
-    if (focusedId === node.getAttribute('data-window')) focusedId = null;
+    var winId = node.getAttribute('data-window');
+    if (focusedId === winId) focusedId = null;
     emit();
+
+    // 焦点移到该窗口的任务栏按钮；按钮不存在就回开始按钮
+    var btn = document.querySelector('#taskbar-items [data-target="' + winId + '"]');
+    if (btn) { focusSafely(btn); return; }
+    var start = document.getElementById('start-button');
+    if (start) focusSafely(start);
   }
 
   function toggleMax(id) {
@@ -143,10 +203,11 @@
     var btn = node.querySelector('[data-win-action="maximize"]');
     if (btn) {
       btn.classList.toggle('is-maximized', maxed);
-      btn.setAttribute('aria-label', maxed ? '还原' : '最大化');
+      btn.setAttribute('aria-label', maxed ? t('window.restore', '还原') : t('window.maximize', '最大化'));
+      btn.setAttribute('aria-pressed', maxed ? 'true' : 'false');
     }
     document.body.classList.toggle('has-maximized', !!document.querySelector('.win9x-window.is-maximized'));
-    focus(node);
+    focus(node, true);
   }
 
   function isMinimized(id) {
@@ -229,7 +290,7 @@
     var next = (currentIndex + (dir || 1) + list.length) % list.length;
     var node = list[next];
     if (node.classList.contains('is-minimized')) node.classList.remove('is-minimized');
-    focus(node);
+    focus(node, true);
   }
 
   function topmost() {
@@ -274,6 +335,21 @@
     document.addEventListener('pointerup', onPointerUp);
     document.addEventListener('pointercancel', onPointerUp);
 
+    // 窗口容器可编程聚焦（tabindex=-1），保留已有的 role="dialog"
+    allWindows().forEach(function (n) {
+      if (!n.hasAttribute('tabindex')) n.setAttribute('tabindex', '-1');
+    });
+
+    // 焦点进入某个窗口内部时，同步活动窗口（只改视觉，不移动焦点）
+    document.addEventListener('focusin', function (e) {
+      if (focusGuard) return;
+      if (!layer) return;
+      var node = e.target && e.target.closest ? e.target.closest('.win9x-window') : null;
+      if (!node || !layer.contains(node) || !isOpen(node)) return;
+      if (node.getAttribute('data-window') === focusedId) return;
+      focus(node);
+    });
+
     // 初始就存在且未 hidden 的窗口（主窗口）也要记一次状态
     allWindows().forEach(function (n) {
       if (isOpen(n) && !n.dataset.placed && !U.isMobile()) {
@@ -284,7 +360,7 @@
     });
 
     var main = el('main');
-    if (main && isOpen(main)) focus(main);
+    if (main && isOpen(main)) focus(main);   // 首次不移动焦点
 
     global.addEventListener('resize', U.debounce(function () {
       var lw = layer.clientWidth;

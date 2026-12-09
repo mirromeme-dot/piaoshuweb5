@@ -16,11 +16,30 @@
     filter: 'all',
     detailIndex: 0,
     timeline: null,
-    now: null
+    now: null,
+    pendingWorkId: null
   };
 
   function lang() { return U.lang(); }
   function pick(f) { return U.pick(f, lang()); }
+
+  /** 分类 id → 当前语言下的分类名；查不到就原样返回 */
+  function catLabelOf(id) {
+    var out = id;
+    if (state.works) {
+      state.works.categories.forEach(function (c) {
+        if (c.id === id) out = pick(c.label);
+      });
+    }
+    return out;
+  }
+
+  function countOf(catId) {
+    if (!state.works) return 0;
+    return state.works.works.filter(function (w) {
+      return catId === 'all' || w.cat === catId;
+    }).length;
+  }
 
   /* ==================================================================
      作品列表
@@ -36,6 +55,14 @@
       b.className = 'works-filter' + (state.filter === cat.id ? ' is-active' : '');
       b.textContent = pick(cat.label);
       b.setAttribute('data-cat', cat.id);
+      b.setAttribute('aria-pressed', state.filter === cat.id ? 'true' : 'false');
+
+      // 每个分类后面挂数量，避免"点进去才发现是空的"
+      var n = document.createElement('span');
+      n.className = 'works-filter__n';
+      n.textContent = String(countOf(cat.id));
+      b.appendChild(n);
+
       b.addEventListener('click', function () {
         state.filter = cat.id;
         renderFilters();
@@ -81,7 +108,7 @@
       card.innerHTML =
         '<div class="works-card__thumb">' +
           artHtml(w, 'works-card__art') +
-          '<span class="works-card__chip">' + T('works.cardDemo') + '</span>' +
+          '<span class="works-card__chip">' + U.esc(catLabelOf(w.cat)) + '</span>' +
           '<span class="works-card__index">' + U.esc(w.index) + '</span>' +
         '</div>' +
         '<div class="works-card__body">' +
@@ -131,10 +158,7 @@
     var titleEl = node.querySelector('.win9x-window__title');
     if (titleEl) titleEl.textContent = 'Project.doc — ' + pick(w.title);
 
-    var catLabel = '';
-    state.works.categories.forEach(function (c) {
-      if (c.id === w.cat) catLabel = pick(c.label);
-    });
+    var catLabel = catLabelOf(w.cat);
 
     body.innerHTML =
       '<div class="works-detail">' +
@@ -148,9 +172,6 @@
           '<div class="works-detail__head">' +
             '<h3 class="works-detail__title"></h3>' +
             '<span class="works-detail__year">' + U.esc(w.year) + '</span>' +
-            '<span class="demo-badge demo-chip"><span class="demo-chip__tag">DEMO</span>' +
-              '<span class="demo-chip__sep" aria-hidden="true"></span>' +
-              '<span class="demo-chip__desc">' + U.esc(T('detail.demoNote')) + '</span></span>' +
           '</div>' +
           '<dl class="works-detail__meta">' +
             '<div><dt>' + U.esc(T('detail.role')) + '</dt><dd class="js-role"></dd></div>' +
@@ -158,8 +179,14 @@
             '<div><dt>' + U.esc(T('detail.duration')) + '</dt><dd class="js-duration"></dd></div>' +
             '<div><dt>' + U.esc(T('detail.cat')) + '</dt><dd>' + U.esc(catLabel) + '</dd></div>' +
           '</dl>' +
-          '<p class="works-detail__summary"></p>' +
-          '<p class="works-detail__highlight"></p>' +
+          '<div class="works-detail__block">' +
+            '<span class="works-detail__label">' + U.esc(T('detail.summary')) + '</span>' +
+            '<p class="works-detail__summary"></p>' +
+          '</div>' +
+          '<div class="works-detail__block">' +
+            '<span class="works-detail__label">' + U.esc(T('detail.claim')) + '</span>' +
+            '<p class="works-detail__highlight"></p>' +
+          '</div>' +
           '<div class="works-card__tags js-tags"></div>' +
         '</div>' +
         '<div class="works-detail__foot">' +
@@ -194,7 +221,12 @@
       if (act === 'prev') openDetail(state.detailIndex - 1);
       else if (act === 'next') openDetail(state.detailIndex + 1);
       else if (act === 'zoom') openPreview(state.detailIndex);
-      else if (act === 'back') WM.open('works');
+      else if (act === 'back') {
+        WM.open('works');
+        if (global.history && history.replaceState) {
+          try { history.replaceState(null, '', '#works'); } catch (e) {}
+        }
+      }
     });
 
     var banner = body.querySelector('#detail-banner');
@@ -207,6 +239,27 @@
     });
 
     WM.open('detail');
+
+    // 单件作品也要有可分享的地址：/#work/<id>
+    if (global.history && history.replaceState) {
+      try { history.replaceState(null, '', '#work/' + w.id); } catch (e) {}
+    }
+  }
+
+  /** 深链入口：/#work/<id> → 打开对应作品详情（数据未就绪时先挂起） */
+  function openById(id) {
+    if (!id) return false;
+    if (!state.works) { state.pendingWorkId = id; return true; }
+
+    var idx = -1;
+    state.works.works.forEach(function (w, i) { if (w.id === id) idx = i; });
+    if (idx < 0) return false;
+
+    state.filter = 'all';
+    renderFilters();
+    renderCards();
+    openDetail(idx);
+    return true;
   }
 
   /* ==================================================================
@@ -403,6 +456,13 @@
       // 主窗口的「作品数」跟数据保持一致，避免手改两处
       var n = String(json.works.length).padStart(2, '0');
       U.$$('[data-stat="works"]').forEach(function (el) { el.textContent = n; });
+
+      // 深链 #work/<id> 可能比数据先到，这里补开
+      if (state.pendingWorkId) {
+        var id = state.pendingWorkId;
+        state.pendingWorkId = null;
+        openById(id);
+      }
     }).catch(function (e) { fail('works-grid', e); });
   }
 
@@ -447,6 +507,7 @@
   global.WORKS = {
     init: init,
     openDetail: openDetail,
+    openById: openById,
     reload: function () { loadWorks(); loadTimeline(); loadNow(); }
   };
 })(window);

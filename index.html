@@ -46,19 +46,17 @@
   <meta name="twitter:description" data-i18n-attr="content" data-i18n="meta.description" content="飄叔的个人品牌桌面：Web4.0/Web5主权协议构建者，AA2P数字分身网络架构师。">
   <meta name="twitter:image" content="https://driftwalker.xyz/assets/og.png">
 
-  <!-- 像素字体。若无法访问 Google Fonts，字体会回退到本地等宽字体，
-       版式不变，只是少了点像素味。 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <!-- 像素字体自托管：两个 woff2 合计约 30 KB，不再依赖 Google Fonts。
+       断网、内网、CDN 被墙时，标题仍然是 1998 年的样子。 -->
+  <link rel="stylesheet" href="css/fonts.css?v=20261209f">
 
   <!-- 样式加载顺序：重置 → 令牌 → 组件 → 桌面 → 窗口 → 断点 -->
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/win9x.css">
-  <link rel="stylesheet" href="css/desktop.css">
-  <link rel="stylesheet" href="css/windows.css?v=20261209d">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/reset.css?v=20261209f">
+  <link rel="stylesheet" href="css/variables.css?v=20261209f">
+  <link rel="stylesheet" href="css/win9x.css?v=20261209f">
+  <link rel="stylesheet" href="css/desktop.css?v=20261209f">
+  <link rel="stylesheet" href="css/windows.css?v=20261209f">
+  <link rel="stylesheet" href="css/responsive.css?v=20261209f">
 </head>
 <body>
 
@@ -145,7 +143,7 @@
               <span class="win9x-status-bar__dot" aria-hidden="true"></span>
               <span data-i18n="main.status">在线 · 可接新项目</span>
             </span>
-            <span class="win9x-status-bar__item"><span data-i18n="main.statWorks">作品</span> <span data-stat="works">06</span></span>
+            <span class="win9x-status-bar__item"><span data-i18n="main.statWorks">作品</span> <span data-stat="works">10</span></span>
             <span class="win9x-status-bar__item"><span data-i18n="main.statSince">起始</span> 2022</span>
             <span class="win9x-status-bar__item win9x-status-bar__item--right" data-i18n="main.version">v4.0.5 · 只读展示</span>
           </div>
@@ -204,7 +202,7 @@
           <div class="main-window__stats">
             <div class="main-stat">
               <span class="main-stat__k" data-i18n="main.statWorks">作品</span>
-              <strong class="main-stat__v" data-stat="works">06</strong>
+              <strong class="main-stat__v" data-stat="works">10</strong>
             </div>
             <div class="main-stat">
               <span class="main-stat__k" data-i18n="main.statSince">起始</span>
@@ -253,16 +251,10 @@
         <div class="win9x-window__content">
           <div class="works-toolbar">
             <span class="works-toolbar__path" data-i18n="works.path">C:\PIAOSHU\WORKS\</span>
-            <span class="works-toolbar__count" id="works-count">06 个对象</span>
+            <span class="works-toolbar__count" id="works-count">10 个作品</span>
           </div>
 
-          <div class="works-toolbar" style="border-top:0">
-            <span class="demo-badge demo-chip">
-              <span class="demo-chip__tag">DEMO</span>
-              <span class="demo-chip__sep" aria-hidden="true"></span>
-              <span class="demo-chip__desc" data-i18n="works.demo">以下为占位示例</span>
-            </span>
-          </div>
+          <p class="works-note" data-i18n="works.demo">协议细节以各自站点为准 · 数量与年份按实际进展更新</p>
 
           <div class="works-filters" id="works-filters"></div>
           <div class="works-grid" id="works-grid">
@@ -362,11 +354,6 @@
             <span class="excel__cell-name">A1</span>
             <span class="excel__fx">fx</span>
             <span class="excel__formula">=COUNTIF(status,"done")</span>
-            <span class="demo-badge demo-chip">
-              <span class="demo-chip__tag">DEMO</span>
-              <span class="demo-chip__sep" aria-hidden="true"></span>
-              <span class="demo-chip__desc" data-i18n="timeline.demo">全部为示例行</span>
-            </span>
           </div>
 
           <div class="excel__table-wrap">
@@ -766,15 +753,15 @@
   <symbol id="i-image" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="1" fill="#0d0015"/><rect x="1" y="2" width="1" height="1" fill="#0d0015"/><rect x="2" y="2" width="12" height="1" fill="#00f0ff"/><rect x="14" y="2" width="1" height="1" fill="#0d0015"/><rect x="1" y="3" width="1" height="1" fill="#0d0015"/><rect x="2" y="3" width="4" height="1" fill="#00f0ff"/><rect x="6" y="3" width="2" height="1" fill="#0d0015"/><rect x="8" y="3" width="6" height="1" fill="#00f0ff"/><rect x="14" y="3" width="1" height="1" fill="#0d0015"/><rect x="1" y="4" width="1" height="1" fill="#0d0015"/><rect x="2" y="4" width="3" height="1" fill="#00f0ff"/><rect x="5" y="4" width="1" height="1" fill="#0d0015"/><rect x="6" y="4" width="2" height="1" fill="#ffffff"/><rect x="8" y="4" width="1" height="1" fill="#0d0015"/><rect x="9" y="4" width="5" height="1" fill="#00f0ff"/><rect x="14" y="4" width="1" height="1" fill="#0d0015"/><rect x="1" y="5" width="1" height="1" fill="#0d0015"/><rect x="2" y="5" width="4" height="1" fill="#00f0ff"/><rect x="6" y="5" width="2" height="1" fill="#0d0015"/><rect x="8" y="5" width="6" height="1" fill="#00f0ff"/><rect x="14" y="5" width="1" height="1" fill="#0d0015"/><rect x="1" y="6" width="1" height="1" fill="#0d0015"/><rect x="2" y="6" width="12" height="1" fill="#00f0ff"/><rect x="14" y="6" width="1" height="1" fill="#0d0015"/><rect x="1" y="7" width="1" height="1" fill="#0d0015"/><rect x="2" y="7" width="6" height="1" fill="#00f0ff"/><rect x="8" y="7" width="1" height="1" fill="#0d0015"/><rect x="9" y="7" width="5" height="1" fill="#00f0ff"/><rect x="14" y="7" width="1" height="1" fill="#0d0015"/><rect x="1" y="8" width="1" height="1" fill="#0d0015"/><rect x="2" y="8" width="5" height="1" fill="#00f0ff"/><rect x="7" y="8" width="1" height="1" fill="#0d0015"/><rect x="8" y="8" width="1" height="1" fill="#ffffff"/><rect x="9" y="8" width="1" height="1" fill="#0d0015"/><rect x="10" y="8" width="4" height="1" fill="#00f0ff"/><rect x="14" y="8" width="1" height="1" fill="#0d0015"/><rect x="1" y="9" width="1" height="1" fill="#0d0015"/><rect x="2" y="9" width="4" height="1" fill="#00f0ff"/><rect x="6" y="9" width="1" height="1" fill="#0d0015"/><rect x="7" y="9" width="3" height="1" fill="#ffffff"/><rect x="10" y="9" width="1" height="1" fill="#0d0015"/><rect x="11" y="9" width="3" height="1" fill="#00f0ff"/><rect x="14" y="9" width="1" height="1" fill="#0d0015"/><rect x="1" y="10" width="1" height="1" fill="#0d0015"/><rect x="2" y="10" width="3" height="1" fill="#00f0ff"/><rect x="5" y="10" width="1" height="1" fill="#0d0015"/><rect x="6" y="10" width="5" height="1" fill="#ffffff"/><rect x="11" y="10" width="1" height="1" fill="#0d0015"/><rect x="12" y="10" width="2" height="1" fill="#00f0ff"/><rect x="14" y="10" width="1" height="1" fill="#0d0015"/><rect x="1" y="11" width="1" height="1" fill="#0d0015"/><rect x="2" y="11" width="2" height="1" fill="#00f0ff"/><rect x="4" y="11" width="1" height="1" fill="#0d0015"/><rect x="5" y="11" width="7" height="1" fill="#ffffff"/><rect x="12" y="11" width="1" height="1" fill="#0d0015"/><rect x="13" y="11" width="1" height="1" fill="#00f0ff"/><rect x="14" y="11" width="1" height="1" fill="#0d0015"/><rect x="1" y="12" width="1" height="1" fill="#0d0015"/><rect x="2" y="12" width="1" height="1" fill="#00f0ff"/><rect x="3" y="12" width="1" height="1" fill="#0d0015"/><rect x="4" y="12" width="9" height="1" fill="#ffffff"/><rect x="13" y="12" width="2" height="1" fill="#0d0015"/><rect x="1" y="13" width="14" height="1" fill="#0d0015"/></symbol>
 </svg>
 
-<script src="js/utils.js"></script>
-<script src="js/i18n.js?v=20261209e"></script>
-<script src="js/windows.js"></script>
-<script src="js/taskbar.js"></script>
-<script src="data/works.js?v=20261209"></script>
-<script src="data/timeline.js"></script>
-<script src="data/now.js"></script>
-<script src="js/works.js?v=20261209"></script>
-<script src="js/ticker.js?v=20261209"></script>
-<script src="js/app.js?v=20261209e"></script>
+<script src="js/utils.js?v=20261209f"></script>
+<script src="js/i18n.js?v=20261209f"></script>
+<script src="js/windows.js?v=20261209f"></script>
+<script src="js/taskbar.js?v=20261209f"></script>
+<script src="data/works.js?v=20261209f"></script>
+<script src="data/timeline.js?v=20261209f"></script>
+<script src="data/now.js?v=20261209f"></script>
+<script src="js/works.js?v=20261209f"></script>
+<script src="js/ticker.js?v=20261209f"></script>
+<script src="js/app.js?v=20261209f"></script>
 </body>
 </html>

@@ -362,6 +362,30 @@
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
 }
 
+/* 分类后面的数量：小一号、半透明，激活时反白 */
+.works-filter__n {
+  margin-left: 5px;
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.works-filter.is-active .works-filter__n {
+  opacity: 0.9;
+  color: var(--accent-cyan);
+}
+
+/* 作品窗口顶部的一句说明（取代原来的 DEMO 徽章） */
+.works-note {
+  margin: 0;
+  padding: 6px var(--space-2);
+  font-family: var(--font-pixel-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(139, 61, 255, 0.25);
+}
+
 .works-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -472,9 +496,9 @@
 
   left: 6px;
   padding: 2px 6px;
-  background: var(--demo-badge-bg);
-  border: 1px solid var(--demo-badge-border);
-  color: var(--demo-badge-fg);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  color: var(--accent-cyan);
   font-family: var(--font-pixel-ui);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -1321,9 +1345,4 @@ html[data-lang="zh"] .preview-caption {
   font-family: var(--font-cjk-ui);
   font-size: 11.5px;
   letter-spacing: 0.02em;
-}
-
-html[data-lang="zh"] .demo-chip__desc {
-  font-family: var(--font-cjk-ui);
-  font-size: 10.5px;
 }
