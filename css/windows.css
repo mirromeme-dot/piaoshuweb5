@@ -695,6 +695,22 @@
   background: rgba(13, 0, 21, 0.6);
 }
 
+/* 外链按钮：与 win9x-button 同族，但明确带一个斜向箭头提示会新开窗口 */
+.works-detail__site {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.works-detail__site[href^="https://"] {
+  color: var(--accent-cyan);
+}
+
 .works-detail__nav {
   margin-left: auto;
   display: flex;

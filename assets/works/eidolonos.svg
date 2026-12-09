@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- 构图意图：纵向三层结构。顶端青色菱形为 Prime 本体，中段两个品红方框为多个 Eidolon 真身，底部紫色容器为 Vessel；层间垂直连线，右侧一条 SSE 流式虚线向下延伸代表意识流。 -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0" stop-color="#150322"/>
+      <stop offset="1" stop-color="#0d0015"/>
+    </radialGradient>
+    <filter id="g" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00f0ff"/></marker>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#30103f" stroke-width="0.5" opacity="0.5"/>
+  <!-- Prime 本体菱形 -->
+  <g filter="url(#g)"><polygon points="160,14 174,28 160,42 146,28" fill="none" stroke="#00f0ff" stroke-width="2"/></g>
+  <circle cx="160" cy="28" r="3" fill="#ffffff"/>
+  <!-- 本体到真身的分发 -->
+  <line x1="160" y1="42" x2="160" y2="58" stroke="#00f0ff" stroke-width="1.5"/>
+  <path d="M110 58 H210" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
+  <line x1="110" y1="58" x2="110" y2="72" stroke="#ff00d4" stroke-width="1.5"/>
+  <line x1="210" y1="58" x2="210" y2="72" stroke="#ff00d4" stroke-width="1.5"/>
+  <!-- 两个 Eidolon 真身 -->
+  <g filter="url(#g)">
+    <rect x="94" y="72" width="32" height="32" fill="none" stroke="#ff00d4" stroke-width="2"/>
+    <rect x="194" y="72" width="32" height="32" fill="none" stroke="#ff00d4" stroke-width="2"/>
+  </g>
+  <rect x="102" y="80" width="16" height="16" fill="none" stroke="#ff00d4" stroke-width="1" opacity="0.6"/>
+  <rect x="202" y="80" width="16" height="16" fill="none" stroke="#ff00d4" stroke-width="1" opacity="0.6"/>
+  <!-- 真身汇入 Vessel -->
+  <path d="M110 104 V118 H140 V130" fill="none" stroke="#8b3dff" stroke-width="1.5"/>
+  <path d="M210 104 V118 H180 V130" fill="none" stroke="#8b3dff" stroke-width="1.5"/>
+  <!-- Vessel 容器 -->
+  <g filter="url(#g)"><rect x="98" y="130" width="124" height="34" rx="2" fill="none" stroke="#8b3dff" stroke-width="2"/></g>
+  <line x1="106" y1="140" x2="214" y2="140" stroke="#8b3dff" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+  <!-- SSE 意识流 -->
+  <path d="M268 26 V158" fill="none" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.85" marker-end="url(#mc)"/>
+  <g fill="#00f0ff">
+    <circle cx="268" cy="40" r="2"/><circle cx="268" cy="72" r="2"/>
+    <circle cx="268" cy="104" r="2"/><circle cx="268" cy="136" r="2"/>
+  </g>
+</svg>

@@ -34,6 +34,16 @@
     return out;
   }
 
+  /** 详情底部的外链按钮：只认 http(s)，label 由数据自带，缺省用词条 */
+  function siteLink(w) {
+    var url = w && w.link && w.link.url ? String(w.link.url) : '';
+    if (!/^https?:\/\//i.test(url)) return '';
+    var label = (w.link.label && pick(w.link.label)) || T('detail.visitSite');
+    return '<a class="win9x-button works-detail__site" href="' + U.esc(url) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      '<span aria-hidden="true">↗</span> ' + U.esc(label) + '</a>';
+  }
+
   function countOf(catId) {
     if (!state.works) return 0;
     return state.works.works.filter(function (w) {
@@ -172,6 +182,7 @@
           '<div class="works-detail__head">' +
             '<h3 class="works-detail__title"></h3>' +
             '<span class="works-detail__year">' + U.esc(w.year) + '</span>' +
+            siteLink(w) +
           '</div>' +
           '<dl class="works-detail__meta">' +
             '<div><dt>' + U.esc(T('detail.role')) + '</dt><dd class="js-role"></dd></div>' +
