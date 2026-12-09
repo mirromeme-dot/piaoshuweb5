@@ -138,8 +138,10 @@
 
     body.innerHTML =
       '<div class="works-detail">' +
-        '<div class="works-detail__banner art--' + (w.art || 1) + '" id="detail-banner" role="button" tabindex="0" aria-label="' + U.esc(T('detail.zoom')) + '">' +
-          U.icon(w.icon || 'image') +
+        '<div class="works-detail__banner ' + (w.cover ? 'art--cover' : 'art--' + (w.art || 1)) + '" id="detail-banner" role="button" tabindex="0" aria-label="' + U.esc(T('detail.zoom')) + '">' +
+          (w.cover
+            ? '<img src="' + U.esc(w.cover) + '" alt="" draggable="false">'
+            : U.icon(w.icon || 'image')) +
           '<span class="works-detail__zoom">' + U.esc(T('detail.zoom')) + '</span>' +
         '</div>' +
         '<div class="works-detail__body">' +
