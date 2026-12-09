@@ -86,14 +86,32 @@
 }
 
 .main-window__slogan {
-  font-family: var(--font-pixel);
-  font-size: 11px;
-  line-height: 1.9;
-  letter-spacing: 0.02em;
-  color: var(--accent-pink);
-  text-shadow: var(--neon-glow-pink);
+  /* 高对比色块：粉底黑字 + 像素硬阴影，参考 dogwifjob 的强对比标语 */
+  align-self: flex-start;
+  display: inline-block;
+  margin: 2px 0;
+  padding: 6px 12px;
+  font-family: var(--font-cjk-ui, var(--font-ui));
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  color: var(--bg-deep);
+  background: var(--accent-pink);
+  border: 2px solid var(--bg-deep);
+  box-shadow: 4px 4px 0 var(--accent-cyan), 0 0 18px rgba(255, 0, 212, 0.45);
+  text-shadow: none;
   -webkit-user-select: text;
   user-select: text;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 768px) {
+  .main-window__slogan { font-size: 15px; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-window__slogan { transform: none; }
 }
 
 .main-window__tagline {
