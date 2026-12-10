@@ -1,0 +1,102 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgAC" cx="50%" cy="45%" r="78%">
+      <stop offset="0%" stop-color="#150322"/>
+      <stop offset="100%" stop-color="#0d0015"/>
+    </radialGradient>
+    <filter id="glowAC" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="gridAC" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#8b3dff" stroke-width="0.4" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <rect width="320" height="180" fill="url(#bgAC)"/>
+  <rect width="320" height="180" fill="url(#gridAC)"/>
+
+  <!-- 传送带主体：执行链 -->
+  <rect x="26" y="130" width="228" height="10" fill="none" stroke="#8b3dff" stroke-width="1.2" opacity="0.6"/>
+  <line x1="30" y1="135" x2="250" y2="135" stroke="#6b6b7a" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.45"/>
+  <g fill="#8b3dff" opacity="0.32">
+    <rect x="34" y="142" width="4" height="4"/>
+    <rect x="62" y="142" width="4" height="4"/>
+    <rect x="90" y="142" width="4" height="4"/>
+    <rect x="118" y="142" width="4" height="4"/>
+    <rect x="146" y="142" width="4" height="4"/>
+    <rect x="174" y="142" width="4" height="4"/>
+    <rect x="202" y="142" width="4" height="4"/>
+    <rect x="230" y="142" width="4" height="4"/>
+  </g>
+
+  <!-- 三列向上堆叠的价值柱 -->
+  <g filter="url(#glowAC)">
+    <rect x="64" y="123" width="10" height="7" fill="#8b3dff"/>
+    <rect x="64" y="113" width="10" height="7" fill="#8b3dff" opacity="0.82"/>
+    <rect x="64" y="103" width="10" height="7" fill="#8b3dff" opacity="0.66"/>
+    <rect x="64" y="93" width="10" height="7" fill="#8b3dff" opacity="0.5"/>
+
+    <rect x="100" y="123" width="10" height="7" fill="#00f0ff" opacity="0.95"/>
+    <rect x="100" y="113" width="10" height="7" fill="#00f0ff" opacity="0.82"/>
+    <rect x="100" y="103" width="10" height="7" fill="#00f0ff" opacity="0.68"/>
+    <rect x="100" y="93" width="10" height="7" fill="#00f0ff" opacity="0.56"/>
+    <rect x="100" y="83" width="10" height="7" fill="#00f0ff" opacity="0.44"/>
+    <rect x="100" y="73" width="10" height="7" fill="#00f0ff" opacity="0.32"/>
+
+    <rect x="136" y="123" width="10" height="7" fill="#ffd23f" opacity="0.9"/>
+    <rect x="136" y="113" width="10" height="7" fill="#ffd23f" opacity="0.68"/>
+    <rect x="136" y="103" width="10" height="7" fill="#ffd23f" opacity="0.48"/>
+  </g>
+
+  <!-- 带上的产出像素 -->
+  <g fill="#00f0ff" opacity="0.7">
+    <rect x="166" y="126" width="6" height="6"/>
+    <rect x="184" y="126" width="6" height="6"/>
+    <rect x="202" y="126" width="6" height="6"/>
+    <rect x="220" y="126" width="6" height="6"/>
+  </g>
+
+  <!-- 断裂的接入：人已退出执行链 -->
+  <line x1="250" y1="126" x2="262" y2="126" stroke="#6b6b7a" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>
+  <line x1="266" y1="126" x2="278" y2="126" stroke="#6b6b7a" stroke-width="1" stroke-dasharray="2 4" opacity="0.35"/>
+  <g stroke="#ff00d4" stroke-width="1.2" opacity="0.7">
+    <line x1="258" y1="122" x2="264" y2="130"/>
+    <line x1="264" y1="122" x2="258" y2="130"/>
+  </g>
+
+  <!-- 空椅子：像素剪影，无人值守 -->
+  <rect x="280" y="90" width="26" height="28" fill="#6b6b7a" opacity="0.08"/>
+  <g fill="none" stroke="#6b6b7a" stroke-width="2" opacity="0.9">
+    <rect x="280" y="90" width="26" height="28"/>
+    <rect x="276" y="118" width="34" height="6"/>
+    <path d="M280 124 V140"/>
+    <path d="M306 124 V140"/>
+  </g>
+  <g stroke="#6b6b7a" stroke-width="1" opacity="0.45">
+    <line x1="282" y1="98" x2="304" y2="98"/>
+    <line x1="282" y1="106" x2="304" y2="106"/>
+  </g>
+
+  <!-- 目标设定：唯一保留的人工节点，青色控制线接入传送带 -->
+  <path d="M 30,66 C 26,96 34,116 50,124" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.85"/>
+  <path d="M 46,118 L 53,127 L 44,128 Z" fill="#00f0ff" opacity="0.95"/>
+  <path d="M 30,22 L 42,34 L 30,46 L 18,34 Z" fill="none" stroke="#00f0ff" stroke-width="1.6" filter="url(#glowAC)"/>
+  <rect x="27" y="31" width="6" height="6" fill="#00f0ff"/>
+  <g fill="#00f0ff" opacity="0.8">
+    <circle cx="27" cy="82" r="1.6"/>
+    <circle cx="32" cy="100" r="1.5"/>
+    <circle cx="41" cy="115" r="1.4"/>
+  </g>
+
+  <!-- 右侧结算刻度，暗示增殖在链上完成 -->
+  <g stroke="#8b3dff" stroke-width="1" opacity="0.45">
+    <line x1="252" y1="60" x2="262" y2="60"/>
+    <line x1="252" y1="76" x2="258" y2="76"/>
+    <line x1="252" y1="92" x2="258" y2="92"/>
+    <line x1="252" y1="108" x2="262" y2="108"/>
+  </g>
+</svg>

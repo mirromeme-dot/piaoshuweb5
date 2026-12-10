@@ -1,0 +1,57 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad3" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#150322"/>
+      <stop offset="100%" stop-color="#0d0015"/>
+    </radialGradient>
+    <filter id="g3cyan" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="g3pink" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="g3white" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b3dff"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="320" height="180" fill="url(#bgGrad3)"/>
+
+  <!-- Stage 1: submit node (left, diamond) -->
+  <rect x="24" y="76" width="28" height="28" fill="none" stroke="#00f0ff" stroke-width="1.5" filter="url(#g3cyan)" transform="rotate(45 38 90)"/>
+  <text x="38" y="118" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#00f0ff" letter-spacing="0.5">Submit</text>
+
+  <!-- arrow 1 -->
+  <line x1="56" y1="90" x2="104" y2="90" stroke="#8b3dff" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Stage 2: validator node (middle, hexagon-like via circle+ticks) -->
+  <circle cx="160" cy="90" r="18" fill="none" stroke="#ffffff" stroke-width="2" filter="url(#g3white)"/>
+  <circle cx="160" cy="90" r="11" fill="none" stroke="#8b3dff" stroke-width="1"/>
+  <line x1="160" y1="72" x2="160" y2="79" stroke="#ffffff" stroke-width="1"/>
+  <line x1="160" y1="101" x2="160" y2="108" stroke="#ffffff" stroke-width="1"/>
+  <line x1="142" y1="90" x2="149" y2="90" stroke="#ffffff" stroke-width="1"/>
+  <line x1="171" y1="90" x2="178" y2="90" stroke="#ffffff" stroke-width="1"/>
+  <text x="160" y="52" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#ffffff" letter-spacing="1">PoRC</text>
+  <text x="160" y="128" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#6b6b7a" letter-spacing="0.5">Validate</text>
+
+  <!-- arrow 2 -->
+  <line x1="216" y1="90" x2="264" y2="90" stroke="#8b3dff" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Stage 3: consensus weight distribution (right, three small nodes fanning out) -->
+  <circle cx="288" cy="70" r="6" fill="none" stroke="#ff00d4" stroke-width="1.5" filter="url(#g3pink)"/>
+  <circle cx="294" cy="90" r="6" fill="none" stroke="#ff00d4" stroke-width="1.5" filter="url(#g3pink)"/>
+  <circle cx="288" cy="110" r="6" fill="none" stroke="#ff00d4" stroke-width="1.5" filter="url(#g3pink)"/>
+  <line x1="270" y1="90" x2="282" y2="72" stroke="#ff00d4" stroke-width="1" opacity="0.6"/>
+  <line x1="270" y1="90" x2="288" y2="90" stroke="#ff00d4" stroke-width="1" opacity="0.6"/>
+  <line x1="270" y1="90" x2="282" y2="108" stroke="#ff00d4" stroke-width="1" opacity="0.6"/>
+  <text x="288" y="130" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#ff00d4" letter-spacing="0.5">Consensus</text>
+
+  <!-- faint background arc hinting at network -->
+  <path d="M 20 150 Q 160 170 300 150" fill="none" stroke="#6b6b7a" stroke-width="1" opacity="0.25"/>
+</svg>

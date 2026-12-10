@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- 构图意图：神经树式构图。中央分叉神经树配青色脉冲点，周围方形神经元节点；下方双向箭头表示 USDC 净额结算，右下双环符号表示义务净额抵消。 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0015"/>
+      <stop offset="1" stop-color="#150322"/>
+    </linearGradient>
+    <filter id="g" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00f0ff"/></marker>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#30103f" stroke-width="0.5" opacity="0.5"/>
+  <!-- 分叉神经树 -->
+  <g stroke="#8b3dff" stroke-width="2" fill="none" stroke-linecap="round">
+    <line x1="160" y1="134" x2="160" y2="94"/>
+    <line x1="160" y1="94" x2="112" y2="60"/>
+    <line x1="160" y1="94" x2="208" y2="60"/>
+    <line x1="112" y1="60" x2="72" y2="46"/>
+    <line x1="112" y1="60" x2="118" y2="34"/>
+    <line x1="208" y1="60" x2="248" y2="46"/>
+    <line x1="208" y1="60" x2="202" y2="34"/>
+    <line x1="160" y1="134" x2="122" y2="118"/>
+    <line x1="160" y1="134" x2="198" y2="118"/>
+  </g>
+  <!-- 青色脉冲点 -->
+  <g fill="#00f0ff" filter="url(#g)">
+    <circle cx="160" cy="114" r="2.5"/><circle cx="136" cy="77" r="2.5"/>
+    <circle cx="184" cy="77" r="2.5"/><circle cx="92" cy="53" r="2.5"/>
+    <circle cx="228" cy="53" r="2.5"/><circle cx="141" cy="126" r="2.5"/>
+    <circle cx="179" cy="126" r="2.5"/>
+  </g>
+  <!-- 方形神经元节点 -->
+  <g filter="url(#g)" fill="#1a0530" stroke="#8b3dff" stroke-width="1.8">
+    <rect x="60" y="40" width="12" height="12"/><rect x="106" y="22" width="12" height="12"/>
+    <rect x="154" y="18" width="12" height="12"/><rect x="202" y="22" width="12" height="12"/>
+    <rect x="242" y="40" width="12" height="12"/><rect x="112" y="110" width="12" height="12"/>
+    <rect x="192" y="110" width="12" height="12"/><rect x="154" y="130" width="12" height="12"/>
+  </g>
+  <g fill="#00f0ff" opacity="0.8">
+    <rect x="64" y="44" width="4" height="4"/><rect x="110" y="26" width="4" height="4"/>
+    <rect x="158" y="22" width="4" height="4"/><rect x="206" y="26" width="4" height="4"/>
+    <rect x="246" y="44" width="4" height="4"/><rect x="116" y="114" width="4" height="4"/>
+    <rect x="196" y="114" width="4" height="4"/><rect x="158" y="134" width="4" height="4"/>
+  </g>
+  <!-- USDC 净额结算双向箭头 -->
+  <line x1="40" y1="162" x2="196" y2="162" stroke="#00f0ff" stroke-width="2" marker-start="url(#mb)" marker-end="url(#mb)"/>
+  <rect x="106" y="158" width="24" height="8" fill="#12042a" stroke="#00f0ff" stroke-width="1"/>
+  <!-- 净额抵消双环 -->
+  <g fill="none" stroke="#ffd23f" stroke-width="2" filter="url(#g)">
+    <circle cx="248" cy="158" r="9"/><circle cx="266" cy="158" r="9"/>
+  </g>
+</svg>
