@@ -34,11 +34,19 @@
     return out;
   }
 
-  /** 详情底部的外链按钮：只认 http(s)，label 由数据自带，缺省用词条 */
+  /** 详情标题行的按钮：站内窗口（#window）或外链（http(s)），label 由数据自带 */
   function siteLink(w) {
     var url = w && w.link && w.link.url ? String(w.link.url) : '';
+    var label = (w.link && w.link.label && pick(w.link.label)) || T('detail.visitSite');
+
+    // 站内窗口：数据里写 window:library 这类标记，点击直接开窗
+    if (w && w.link && w.link.window) {
+      return '<button class="win9x-button works-detail__site" type="button" ' +
+        'data-open-window="' + U.esc(w.link.window) + '">' +
+        '<span aria-hidden="true">▸</span> ' + U.esc(label) + '</button>';
+    }
+
     if (!/^https?:\/\//i.test(url)) return '';
-    var label = (w.link.label && pick(w.link.label)) || T('detail.visitSite');
     return '<a class="win9x-button works-detail__site" href="' + U.esc(url) +
       '" target="_blank" rel="noopener noreferrer">' +
       '<span aria-hidden="true">↗</span> ' + U.esc(label) + '</a>';
@@ -239,6 +247,14 @@
         }
       }
     });
+
+    // 站内跳转按钮（如「打开作品专栏」→ Library.folder）
+    var jump = body.querySelector('[data-open-window]');
+    if (jump) {
+      jump.addEventListener('click', function () {
+        WM.open(jump.getAttribute('data-open-window'));
+      });
+    }
 
     var banner = body.querySelector('#detail-banner');
     banner.addEventListener('click', function () { openPreview(state.detailIndex); });

@@ -236,6 +236,16 @@
       return;
     }
 
+    // 单部著述深链：/#book/<id>
+    if (hash.indexOf('book/') === 0) {
+      var bid = hash.slice(5);
+      try { bid = decodeURIComponent(bid); } catch (e) {}
+      setTimeout(function () {
+        if (global.BOOKS && BOOKS.openById) BOOKS.openById(bid);
+      }, 420);
+      return;
+    }
+
     var node = document.getElementById('window-' + hash);
     if (node) setTimeout(function () { WM.open(hash); }, 420);
   }
@@ -254,6 +264,7 @@
     WM.init();
     TASKBAR.init();
     WORKS.init();
+    if (global.BOOKS) BOOKS.init();
 
     bindOpeners();
     bindKeyboard();

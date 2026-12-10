@@ -890,6 +890,54 @@ window.PIAOSHU_DATA.works = {
         },
         "url": "https://piaoshu1001.xyz/"
       }
+    },
+    {
+      "id": "works-library",
+      "index": "19",
+      "art": 3,
+      "cover": "assets/works/library-column.svg",
+      "icon": "doc",
+      "cat": "thought",
+      "year": "2026",
+      "title": {
+        "zh": "作品专栏 · 九部著述",
+        "en": "Works Library · Nine Books"
+      },
+      "role": {
+        "zh": "理论写作",
+        "en": "Theoretical writing"
+      },
+      "client": {
+        "zh": "个人创作",
+        "en": "Self-initiated"
+      },
+      "duration": {
+        "zh": "九部",
+        "en": "Nine books"
+      },
+      "summary": {
+        "zh": "九部著述的目录总集：《Web4.0革命》（81 章）、《人类之后：星火与诗篇》、《金钱的脉搏》、《行为契约：通往人机共生之路》（三卷）、《Web4.0革命》第二版（六卷）、《Web4.0文明宣言：AI分身协议》（八卷加附录，已完稿）、《Web4.0：感知共振与个体神化》、Web5.0 价值观梳理，以及《Web5 商业与哲学白皮书 v2.0》。目录先行，正文分阶段补充。",
+        "en": "A collected table of contents for nine books: Web4.0 Revolution (81 chapters), After Humanity: Sparks and Psalms, The Pulse of Money, Behavioral Contract (three volumes), Web4.0 Revolution second edition (six volumes), the Web4.0 Civilization Manifesto (eight volumes plus appendices, complete), Web4.0: Perceptual Resonance and the Divinization of the Individual, Web5.0 Values, and the Web5 Business and Philosophy Whitepaper v2.0. Contents come first; full text follows in stages."
+      },
+      "highlight": {
+        "zh": "目录先行，正文随后。写作是把判断沉淀成可复核的结构。",
+        "en": "Contents first, full text after. Writing is how judgment settles into auditable structure."
+      },
+      "tags": [
+        "Web4.0",
+        "Web5",
+        "AI Eidolon Protocol",
+        "Monograph",
+        "Contents"
+      ],
+      "link": {
+        "label": {
+          "zh": "打开作品专栏",
+          "en": "Open library"
+        },
+        "window": "library",
+        "url": ""
+      }
     }
   ]
 };

@@ -48,15 +48,15 @@
 
   <!-- 像素字体自托管：两个 woff2 合计约 30 KB，不再依赖 Google Fonts。
        断网、内网、CDN 被墙时，标题仍然是 1998 年的样子。 -->
-  <link rel="stylesheet" href="css/fonts.css?v=20261210b">
+  <link rel="stylesheet" href="css/fonts.css?v=20261210c">
 
   <!-- 样式加载顺序：重置 → 令牌 → 组件 → 桌面 → 窗口 → 断点 -->
-  <link rel="stylesheet" href="css/reset.css?v=20261210b">
-  <link rel="stylesheet" href="css/variables.css?v=20261210b">
-  <link rel="stylesheet" href="css/win9x.css?v=20261210b">
-  <link rel="stylesheet" href="css/desktop.css?v=20261210b">
-  <link rel="stylesheet" href="css/windows.css?v=20261210b">
-  <link rel="stylesheet" href="css/responsive.css?v=20261210b">
+  <link rel="stylesheet" href="css/reset.css?v=20261210c">
+  <link rel="stylesheet" href="css/variables.css?v=20261210c">
+  <link rel="stylesheet" href="css/win9x.css?v=20261210c">
+  <link rel="stylesheet" href="css/desktop.css?v=20261210c">
+  <link rel="stylesheet" href="css/windows.css?v=20261210c">
+  <link rel="stylesheet" href="css/responsive.css?v=20261210c">
 </head>
 <body>
 
@@ -87,6 +87,11 @@
     <button class="sidebar__icon" type="button" data-open="column">
       <svg class="sidebar__glyph pixel-icon pixel-icon--32" aria-hidden="true"><use href="#i-folder"></use></svg>
       <span class="sidebar__label sidebar__label--en" data-i18n="sidebar.column">piaoshu1001</span>
+    </button>
+
+    <button class="sidebar__icon" type="button" data-open="library">
+      <svg class="sidebar__glyph pixel-icon pixel-icon--32" aria-hidden="true"><use href="#i-folder"></use></svg>
+      <span class="sidebar__label sidebar__label--en" data-i18n="sidebar.library">Library.folder</span>
     </button>
 
     <button class="sidebar__icon" type="button" data-open="timeline">
@@ -335,6 +340,57 @@
 
         <footer class="win9x-status-bar">
           <span class="win9x-status-bar__item" data-i18n="column.footer">共 1001 篇 · 上中下三卷 · 内容整理中</span>
+          <span class="win9x-status-bar__item win9x-status-bar__item--right">🕒 <span data-clock>--:--</span></span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ---------- Library.folder（作品专栏，内容由 books.js 填充） ---------- -->
+    <section class="win9x-window"
+             id="window-library"
+             data-window="library"
+             role="dialog"
+             aria-labelledby="library-title"
+             hidden>
+      <div class="win9x-window__inner">
+        <header class="win9x-window__titlebar" data-drag-handle>
+          <svg class="win9x-window__icon pixel-icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+          <h2 class="win9x-window__title" id="library-title" data-i18n="library.title">Library.folder - 作品专栏</h2>
+          <div class="win9x-window__controls">
+            <button class="win9x-window__btn win9x-window__btn--min" type="button" data-win-action="minimize" data-i18n-attr="aria-label" data-i18n="window.minimize" aria-label="最小化">_</button>
+            <button class="win9x-window__btn win9x-window__btn--max" type="button" data-win-action="maximize" data-i18n-attr="aria-label" data-i18n="window.maximize" aria-label="最大化">□</button>
+            <button class="win9x-window__btn win9x-window__btn--close" type="button" data-win-action="close" data-i18n-attr="aria-label" data-i18n="window.close" aria-label="关闭">✕</button>
+          </div>
+        </header>
+
+        <div class="win9x-window__content library-window">
+          <div class="works-toolbar">
+            <span class="works-toolbar__path">C:\PIAOSHU\LIBRARY\</span>
+            <span class="works-toolbar__count" id="library-count">09 部</span>
+          </div>
+
+          <div class="library-hero">
+            <p class="library-hero__kicker" data-i18n="library.kicker">作品专栏 · 九部著述</p>
+            <p class="library-hero__creed" data-i18n="library.creed">代码向外构建秩序，写文章向内安顿灵魂。</p>
+            <p class="library-hero__note" data-i18n="library.note">九部著述，目录先行；章节按卷编排，勾选标记已完成。正文内容分阶段补充。</p>
+          </div>
+
+          <div class="library-split">
+            <div class="library-pane library-pane--list">
+              <div class="works-toolbar works-toolbar--sub">
+                <span class="works-toolbar__path" data-i18n="library.listLabel">书目</span>
+              </div>
+              <div class="works-filters library-filters" id="library-filters"></div>
+              <div class="library-list" id="library-list"></div>
+            </div>
+            <div class="library-pane library-pane--detail">
+              <div class="library-detail" id="library-detail"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="win9x-status-bar">
+          <span class="win9x-status-bar__item" data-i18n="library.footer">九部著述 · 目录先行 · 正文分阶段补充</span>
           <span class="win9x-status-bar__item win9x-status-bar__item--right">🕒 <span data-clock>--:--</span></span>
         </footer>
       </div>
@@ -773,6 +829,7 @@
           <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="main"><svg class="pixel-icon" aria-hidden="true"><use href="#i-ticket"></use></svg><span data-i18n="sidebar.me">Me.exe</span></button></li>
           <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="works"><svg class="pixel-icon" aria-hidden="true"><use href="#i-folder"></use></svg><span data-i18n="sidebar.works">Works.folder</span></button></li>
           <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="column"><svg class="pixel-icon" aria-hidden="true"><use href="#i-folder"></use></svg><span data-i18n="sidebar.column">piaoshu1001</span></button></li>
+          <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="library"><svg class="pixel-icon" aria-hidden="true"><use href="#i-folder"></use></svg><span data-i18n="sidebar.library">Library.folder</span></button></li>
           <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="timeline"><svg class="pixel-icon" aria-hidden="true"><use href="#i-sheet"></use></svg><span data-i18n="sidebar.timeline">Timeline.xls</span></button></li>
           <li role="none"><button class="start-menu__item" role="menuitem" type="button" data-open="now"><svg class="pixel-icon" aria-hidden="true"><use href="#i-monitor"></use></svg><span data-i18n="sidebar.now">Now.txt</span></button></li>
           <li role="none"><div class="start-menu__separator" aria-hidden="true"></div></li>
@@ -825,15 +882,17 @@
   <symbol id="i-image" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="1" fill="#0d0015"/><rect x="1" y="2" width="1" height="1" fill="#0d0015"/><rect x="2" y="2" width="12" height="1" fill="#00f0ff"/><rect x="14" y="2" width="1" height="1" fill="#0d0015"/><rect x="1" y="3" width="1" height="1" fill="#0d0015"/><rect x="2" y="3" width="4" height="1" fill="#00f0ff"/><rect x="6" y="3" width="2" height="1" fill="#0d0015"/><rect x="8" y="3" width="6" height="1" fill="#00f0ff"/><rect x="14" y="3" width="1" height="1" fill="#0d0015"/><rect x="1" y="4" width="1" height="1" fill="#0d0015"/><rect x="2" y="4" width="3" height="1" fill="#00f0ff"/><rect x="5" y="4" width="1" height="1" fill="#0d0015"/><rect x="6" y="4" width="2" height="1" fill="#ffffff"/><rect x="8" y="4" width="1" height="1" fill="#0d0015"/><rect x="9" y="4" width="5" height="1" fill="#00f0ff"/><rect x="14" y="4" width="1" height="1" fill="#0d0015"/><rect x="1" y="5" width="1" height="1" fill="#0d0015"/><rect x="2" y="5" width="4" height="1" fill="#00f0ff"/><rect x="6" y="5" width="2" height="1" fill="#0d0015"/><rect x="8" y="5" width="6" height="1" fill="#00f0ff"/><rect x="14" y="5" width="1" height="1" fill="#0d0015"/><rect x="1" y="6" width="1" height="1" fill="#0d0015"/><rect x="2" y="6" width="12" height="1" fill="#00f0ff"/><rect x="14" y="6" width="1" height="1" fill="#0d0015"/><rect x="1" y="7" width="1" height="1" fill="#0d0015"/><rect x="2" y="7" width="6" height="1" fill="#00f0ff"/><rect x="8" y="7" width="1" height="1" fill="#0d0015"/><rect x="9" y="7" width="5" height="1" fill="#00f0ff"/><rect x="14" y="7" width="1" height="1" fill="#0d0015"/><rect x="1" y="8" width="1" height="1" fill="#0d0015"/><rect x="2" y="8" width="5" height="1" fill="#00f0ff"/><rect x="7" y="8" width="1" height="1" fill="#0d0015"/><rect x="8" y="8" width="1" height="1" fill="#ffffff"/><rect x="9" y="8" width="1" height="1" fill="#0d0015"/><rect x="10" y="8" width="4" height="1" fill="#00f0ff"/><rect x="14" y="8" width="1" height="1" fill="#0d0015"/><rect x="1" y="9" width="1" height="1" fill="#0d0015"/><rect x="2" y="9" width="4" height="1" fill="#00f0ff"/><rect x="6" y="9" width="1" height="1" fill="#0d0015"/><rect x="7" y="9" width="3" height="1" fill="#ffffff"/><rect x="10" y="9" width="1" height="1" fill="#0d0015"/><rect x="11" y="9" width="3" height="1" fill="#00f0ff"/><rect x="14" y="9" width="1" height="1" fill="#0d0015"/><rect x="1" y="10" width="1" height="1" fill="#0d0015"/><rect x="2" y="10" width="3" height="1" fill="#00f0ff"/><rect x="5" y="10" width="1" height="1" fill="#0d0015"/><rect x="6" y="10" width="5" height="1" fill="#ffffff"/><rect x="11" y="10" width="1" height="1" fill="#0d0015"/><rect x="12" y="10" width="2" height="1" fill="#00f0ff"/><rect x="14" y="10" width="1" height="1" fill="#0d0015"/><rect x="1" y="11" width="1" height="1" fill="#0d0015"/><rect x="2" y="11" width="2" height="1" fill="#00f0ff"/><rect x="4" y="11" width="1" height="1" fill="#0d0015"/><rect x="5" y="11" width="7" height="1" fill="#ffffff"/><rect x="12" y="11" width="1" height="1" fill="#0d0015"/><rect x="13" y="11" width="1" height="1" fill="#00f0ff"/><rect x="14" y="11" width="1" height="1" fill="#0d0015"/><rect x="1" y="12" width="1" height="1" fill="#0d0015"/><rect x="2" y="12" width="1" height="1" fill="#00f0ff"/><rect x="3" y="12" width="1" height="1" fill="#0d0015"/><rect x="4" y="12" width="9" height="1" fill="#ffffff"/><rect x="13" y="12" width="2" height="1" fill="#0d0015"/><rect x="1" y="13" width="14" height="1" fill="#0d0015"/></symbol>
 </svg>
 
-<script src="js/utils.js?v=20261210b"></script>
-<script src="js/i18n.js?v=20261210b"></script>
-<script src="js/windows.js?v=20261210b"></script>
-<script src="js/taskbar.js?v=20261210b"></script>
-<script src="data/works.js?v=20261210b"></script>
-<script src="data/timeline.js?v=20261210b"></script>
-<script src="data/now.js?v=20261210b"></script>
-<script src="js/works.js?v=20261210b"></script>
-<script src="js/ticker.js?v=20261210b"></script>
-<script src="js/app.js?v=20261210b"></script>
+<script src="js/utils.js?v=20261210c"></script>
+<script src="js/i18n.js?v=20261210c"></script>
+<script src="js/windows.js?v=20261210c"></script>
+<script src="js/taskbar.js?v=20261210c"></script>
+<script src="data/works.js?v=20261210c"></script>
+<script src="data/timeline.js?v=20261210c"></script>
+<script src="data/now.js?v=20261210c"></script>
+<script src="data/books.js?v=20261210c"></script>
+<script src="js/works.js?v=20261210c"></script>
+<script src="js/books.js?v=20261210c"></script>
+<script src="js/ticker.js?v=20261210c"></script>
+<script src="js/app.js?v=20261210c"></script>
 </body>
 </html>

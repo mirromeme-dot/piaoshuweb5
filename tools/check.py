@@ -299,6 +299,74 @@ def check_fonts():
 
 
 # ---------------------------------------------------------------------------
+# 9. 作品专栏目录完整性（data/books.js）
+# ---------------------------------------------------------------------------
+BOOKS_JS = r"""
+global.window = {};
+require(process.argv[1]);
+var d = window.PIAOSHU_DATA.books;
+var cats = {};
+d.categories.forEach(function (c) { cats[c.id] = true; });
+var ids = {}, idxs = {}, errs = [];
+var fields = ["title", "subtitle", "summary", "highlight"];
+d.books.forEach(function (b) {
+  if (ids[b.id]) errs.push("id 重复: " + b.id); ids[b.id] = true;
+  if (idxs[b.index]) errs.push("index 重复: " + b.index); idxs[b.index] = true;
+  if (!cats[b.cat]) errs.push(b.id + " cat 非法: " + b.cat);
+  if (["done", "writing", "planned"].indexOf(b.status) < 0) errs.push(b.id + " status 非法: " + b.status);
+  fields.forEach(function (f) {
+    var v = b[f];
+    if (!v || typeof v !== "object" || !v.zh || !v.en) errs.push(b.id + " 字段缺失: " + f);
+  });
+  var p = b.progress || {};
+  if (typeof p.chapters !== "number" || typeof p.done !== "number") errs.push(b.id + " progress 非法");
+  else if (p.done > p.chapters) errs.push(b.id + " done 超过 chapters");
+  if (!Array.isArray(b.toc)) { errs.push(b.id + " toc 不是数组"); return; }
+  b.toc.forEach(function (v, vi) {
+    if (!v.title || !v.title.zh || !v.title.en) errs.push(b.id + " 第" + (vi + 1) + "卷缺标题");
+    if (!Array.isArray(v.chapters)) { errs.push(b.id + " 第" + (vi + 1) + "卷 chapters 非法"); return; }
+    v.chapters.forEach(function (c, ci) {
+      if (!c.title || !c.title.zh || !c.title.en)
+        errs.push(b.id + " 卷" + (vi + 1) + " 章" + (ci + 1) + " 缺标题");
+      if (typeof c.done !== "boolean")
+        errs.push(b.id + " 卷" + (vi + 1) + " 章" + (ci + 1) + " done 非布尔");
+    });
+  });
+});
+console.log(JSON.stringify({ count: d.books.length, vols: d.books.reduce(function (a, b) {
+  return a + b.toc.length; }, 0), errs: errs }));
+"""
+
+
+def check_books_data():
+    name = "作品专栏目录"
+    node = node_bin()
+    if not node:
+        record("SKIP", name, "未找到 node，无法载入 data/books.js")
+        return
+    path = os.path.join(ROOT, "data", "books.js")
+    if not os.path.exists(path):
+        record("FAIL", name, "缺少 data/books.js")
+        return
+    p = subprocess.run([node, "-e", BOOKS_JS, path], capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    if p.returncode != 0:
+        err = (p.stderr or "").strip().splitlines()
+        record("FAIL", name, "载入失败 — " + (err[-1] if err else "未知错误"))
+        return
+    try:
+        data = json.loads(p.stdout.strip().splitlines()[-1])
+    except Exception as e:
+        record("FAIL", name, "无法解析 node 输出 — %s" % e)
+        return
+    if data["errs"]:
+        record("FAIL", name, "%d 条问题 — %s" % (len(data["errs"]), "; ".join(data["errs"][:5])))
+    else:
+        record("PASS", name, "%d 部著述 / %d 卷，id/index 唯一，卷章双语齐全"
+               % (data["count"], data["vols"]))
+
+
+# ---------------------------------------------------------------------------
 def main():
     checks = [
         check_js_syntax,
@@ -308,6 +376,7 @@ def main():
         check_versions,
         check_local_assets,
         check_works_data,
+        check_books_data,
         check_fonts,
     ]
     for fn in checks:
