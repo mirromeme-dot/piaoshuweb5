@@ -182,7 +182,8 @@ window.PIAOSHU_DATA.books = {
       ]
     },
     {
-      "id": "ai-eidolon-manifesto",
+      "id": "web4-manifesto",
+      "alias": ["ai-eidolon-manifesto"],
       "index": "06",
       "cat": "whitepaper",
       "year": "2026",

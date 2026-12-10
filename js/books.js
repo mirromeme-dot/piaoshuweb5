@@ -16,8 +16,14 @@
 
   function byId(id) {
     if (!state.data) return null;
-    for (var i = 0; i < state.data.books.length; i++) {
-      if (state.data.books[i].id === id) return state.data.books[i];
+    var books = state.data.books;
+    for (var i = 0; i < books.length; i++) {
+      if (books[i].id === id) return books[i];
+    }
+    // 旧链接兼容：允许通过 alias 命中（例如 ai-eidolon-manifesto → web4-manifesto）
+    for (var j = 0; j < books.length; j++) {
+      var al = books[j].alias;
+      if (al && al.indexOf && al.indexOf(id) !== -1) return books[j];
     }
     return null;
   }
@@ -204,8 +210,10 @@
   }
 
   function select(id) {
-    if (!byId(id)) return false;
-    state.selectedId = id;
+    var b = byId(id);
+    if (!b) return false;
+    // 别名要归一到真实 id，否则 selectedId 与列表里的 id 对不上
+    state.selectedId = b.id;
     renderList();
     return true;
   }
@@ -222,8 +230,11 @@
     var data = global.PIAOSHU_DATA && global.PIAOSHU_DATA.books;
     if (!data) { fail(); return Promise.resolve(); }
     state.data = data;
-    var initial = state.pendingId || (data.books[0] && data.books[0].id);
+    // 先落数据再解析 pendingId，否则别名查不到
+    var pending = state.pendingId;
     state.pendingId = null;
+    var first = data.books[0] && data.books[0].id;
+    var initial = (pending && byId(pending) && byId(pending).id) || first;
     state.selectedId = initial || null;
     renderFilters();
     renderList();
