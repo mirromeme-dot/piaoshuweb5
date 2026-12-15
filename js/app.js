@@ -285,4 +285,104 @@
   } else {
     start();
   }
+
+  /* ---- C 互链：另一站点三态（正常 / 加载 / 错误） ----
+   * 纯本地可观测反馈：只认 blur/pagehide 为“已打开”；3000ms 兜底；离线变体；
+   * 重试走同一 <a>；不注册 keydown，Esc 仍只由窗口管理器关窗。
+   */
+  (function () {
+    'use strict';
+
+    var TIMEOUT = 3000;
+    var active = null;
+
+    function tr(key, fallback) {
+      var P = global.Piaoshu;
+      if (P && P.i18n && P.i18n.t) return P.i18n.t(key, null, fallback);
+      if (global.I18N && global.I18N.t) return global.I18N.t(key);
+      return fallback;
+    }
+
+    function ctxOf(link) {
+      var row = link.closest ? link.closest('.contact-list__row--sister') : null;
+      if (!row) row = link.parentNode && link.parentNode.parentNode;
+      var note = row ? row.querySelector('.sister-note') : null;
+      return {
+        link: link,
+        note: note,
+        noteFallback: note ? note.textContent : '',
+        alert: row ? row.querySelector('.sister-alert') : null,
+        body: row ? row.querySelector('.sister-alert__body') : null,
+        retry: row ? row.querySelector('[data-sister-retry]') : null,
+        timer: null
+      };
+    }
+
+    function restore(c) {
+      c.link.classList.remove('is-opening');
+      c.link.removeAttribute('aria-busy');
+      if (c.note) c.note.textContent = tr('contact.sisterNote', c.noteFallback);
+    }
+
+    function clearActive() {
+      if (!active) return;
+      clearTimeout(active.timer);
+      restore(active);
+      active = null;
+    }
+
+    function fail(c) {
+      clearTimeout(c.timer);
+      restore(c);
+      var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+      if (c.body) {
+        c.body.textContent = offline
+          ? tr('contact.sisterErrorOffline', 'Your device appears offline; the link may not open.')
+          : tr('contact.sisterError', 'If your browser blocked the pop-up, try again or copy the link manually. This site cannot check whether the other site is online.');
+      }
+      if (c.alert) c.alert.hidden = false;
+      if (active === c) active = null;
+    }
+
+    function opening(c) {
+      clearActive();
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        fail(c);
+        return;
+      }
+      active = c;
+      c.link.classList.add('is-opening');
+      c.link.setAttribute('aria-busy', 'true');
+      if (c.alert) c.alert.hidden = true;
+      if (c.note) c.note.textContent = tr('contact.sisterOpening', 'Opening external site…');
+      c.timer = setTimeout(function () {
+        if (active === c) fail(c);
+      }, TIMEOUT);
+    }
+
+    function opened() {
+      if (!active) return;
+      var c = active;
+      clearTimeout(c.timer);
+      restore(c);
+      active = null;
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var retry = t.closest('[data-sister-retry]');
+      if (retry) {
+        var row = retry.closest('.contact-list__row--sister') || retry.parentNode.parentNode;
+        var retryLink = row && row.querySelector('[data-sister-link]');
+        if (retryLink) opening(ctxOf(retryLink));
+        return;
+      }
+      var link = t.closest('[data-sister-link]');
+      if (link) opening(ctxOf(link));
+    }, false);
+
+    window.addEventListener('blur', opened, false);
+    window.addEventListener('pagehide', opened, false);
+  })();
 })(window);
